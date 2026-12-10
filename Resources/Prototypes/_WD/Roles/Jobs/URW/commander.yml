@@ -1,0 +1,75 @@
+- type: job
+  id: CommanderURW
+  name: "Командир УПМ"
+  description: "Ты удостоин чести защищать свою расу! Руками своих подданых, разумеется. Веди их к победе над врагами и не позволь своему отряду стать худшим в истории УПМ."
+  playTimeTracker: JobCommanderURW
+  startingGear: CommanderURWGear
+  weight: 2
+  alwaysUseSpawner: true
+  requireAdminNotify: false
+  icon: "JobIconCommanderURW"
+  supervisors: "Самому себе"
+  chatAmplification:
+    bubbleScale: 1.08
+    shoutBubbleScale: 1.3
+    radioScale: 1.2
+    radioBold: true
+  canBeAntag: false
+  requirements:
+    - !type:FactionRequirement
+      factionID: "URW"
+    - !type:CharacterSpeciesRequirement
+      species:
+        - Reptilian
+    - !type:CharacterTraitRequirement
+      inverted: true
+      traits:
+        - Muted
+        - Blindness
+        - Pacifist
+        - WheelchairBound
+  special:
+  - !type:AddComponentSpecial
+    components:
+      - type: ChatRank
+        rank: crescent-rank-ncwl-home-squad-lead
+      - type: HullrotFaction
+        faction: URW
+  access:
+  - Maintenance
+  - Empire
+  - External
+  - Mercenary # Frontier
+  - Captain # Frontier
+
+- type: playTimeTracker
+  id: JobCommanderURW
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconCommanderURW
+  icon:
+    sprite: /Textures/_Crescent/Interface/Misc/job_icons.rsi
+    state: beltrunner
+
+- type: startingGear
+  id: CommanderURWGear
+  equipment:
+    id: KnightPDA
+    ears: ClothingHeadsetEmpire
+    jumpsuit: ClothingUniformJumpsuitImperialCombat
+    shoes: ClothingShoesBootsImperialJackboots
+    back: ClothingBackpackDSM
+    head: ClothingHeadHelmetImperialKnightCommanderHelmet
+    outerClothing: ClothingOuterArmorImperialArmorPrestige
+    gloves: ClothingHandsGlovesImperialLonggloves
+    pocket1: WeaponPistolNeoVolker
+    pocket2: RomaineBible
+    belt: ClothingBeltAssault
+  storage:
+    belt:
+      - Flash
+      - Tourniquet
+      - MagazineMagnum
+      - CombatKnife
+      - Zipties

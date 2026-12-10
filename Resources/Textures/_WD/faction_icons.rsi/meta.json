@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "license": "CC BY-ND",
+  "copyright": "...",
+  "size": {
+    "x": 281,
+    "y": 53
+  },
+    "states": [
+        {
+            "name": "rsu"
+        },
+        {
+            "name": "urw"
+        }
+    ]
+}

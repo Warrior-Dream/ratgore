@@ -334,6 +334,10 @@
         - GliessianDockmaster
         - GliessianSheriff
         - GliessianDeputy
+        - SoldierRSU # TODO: удалить это, когда будут готовы лодауты для этих сторон.
+        - SoldierURW
+        - CommanderURW
+        - CommanderRSU
 
 - type: loadout
   id: LoadoutBackpackSHIDuffel

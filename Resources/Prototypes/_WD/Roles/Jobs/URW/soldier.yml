@@ -1,0 +1,68 @@
+- type: job
+  id: SoldierURW
+  name: "Солдат УПМ"
+  description: "Ты - представитель светлой расы. Тебя взяли в ряды лучшей армии, чтобы ты показал этим макакам, где их место."
+  playTimeTracker: JobSoldierURW
+  startingGear: SoldierURWGear
+  weight: 0
+  alwaysUseSpawner: true
+  requireAdminNotify: false
+  icon: "JobIconSoldierURW"
+  supervisors: "Своему командиру"
+  canBeAntag: false
+  requirements:
+    - !type:FactionRequirement
+      factionID: "URW"
+    - !type:CharacterSpeciesRequirement
+      species:
+        - Reptilian
+    - !type:CharacterTraitRequirement
+      inverted: true
+      traits:
+        - Muted
+        - Blindness
+        - Pacifist
+        - WheelchairBound
+  special:
+  - !type:AddComponentSpecial
+    components:
+      - type: ChatRank
+        rank: crescent-rank-pfc
+      - type: HullrotFaction
+        faction: URW
+  access:
+  - Maintenance
+  - Empire
+  - External
+  - Mercenary # Frontier
+  - Captain # Frontier
+
+- type: playTimeTracker
+  id: JobSoldierURW
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconSoldierURW
+  icon:
+    sprite: /Textures/_Crescent/Interface/Misc/job_icons.rsi
+    state: Passenger
+
+- type: startingGear
+  id: SoldierURWGear
+  equipment:
+    id: TemplarPDA
+    ears: ClothingHeadsetEmpire
+    jumpsuit: ClothingUniformJumpsuitImperialCombat
+    back: ClothingBackpackDSM
+    shoes: ClothingShoesBootsJack
+    gloves: ClothingHandsGlovesImperialLonggloves
+    pocket1: WeaponPistolNeoVolker
+    pocket2: RomaineBible
+    belt: ClothingBeltAssault
+  storage:
+    belt:
+      - Flash
+      - Tourniquet
+      - MagazineMagnum
+      - CombatKnife
+      - Zipties

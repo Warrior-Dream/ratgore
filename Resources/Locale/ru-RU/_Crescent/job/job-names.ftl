@@ -23,18 +23,18 @@ job-name-ncwl-newbie = Рабочий
 
 # syndicate
 
-job-name-ringleader = Командир
-job-name-lieutenant = Лейтенант
-job-name-infanteer = Оперативник
-job-name-technician = Кадет
-job-name-coordinator = Главный врач
-job-name-ripperdoc = Хирург
-job-name-traumasec = Оперативный санитар
-job-name-operative = Разведчик
-job-name-cyberdawntech = Учёный
-job-name-intelligenceofficer = Офицер разведки
-job-name-shipbreaker = Инженер
-job-name-foreman = Бригадир
+job-name-ringleader = Командир Горлекс
+job-name-lieutenant = Лейтенант Горлекс
+job-name-infanteer = Пехотинец Горлекс
+job-name-technician = Новобранец Горлекс
+job-name-coordinator = Координатор Интердайн
+job-name-ripperdoc = Хирург Интердайн
+job-name-traumasec = Агент Интердайн
+job-name-operative = Оперативник Кибердон
+job-name-cyberdawntech = Исследователь Кибердон
+job-name-intelligenceofficer = Патриарх Кибердон
+job-name-shipbreaker = Разборщик Профсоюза
+job-name-foreman = Бригадир Профсоюза
 ghost-role-information-syndicate-cyborg-assault-name-c = TS 5401 «Quick Tread» атакующий киборг
 ghost-role-information-syndicate-cyborg-Medical-name = TS 4201 «Snap Trick» боевой медицинский киборг
 ghost-role-information-syndicate-cyborg-saboteur-name-c = TS 3201 «Red Curve» боевой диверсионный киборг

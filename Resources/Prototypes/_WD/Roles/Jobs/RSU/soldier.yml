@@ -1,0 +1,76 @@
+- type: job
+  id: SoldierRSU
+  name: "Солдат РУС"
+  description: "Добро пожаловать в славные армейские ряды, товарищ! Неси наши общие идеи всему, что только повстречаешь на своём пути."
+  playTimeTracker: JobSoldierRSU
+  startingGear: SoldierRSUGear
+  weight: 3
+  alwaysUseSpawner: true
+  requireAdminNotify: false
+  icon: "JobIconSoldierRSU"
+  supervisors: "Своему командиру"
+  canBeAntag: false
+  requirements:
+    - !type:FactionRequirement
+      factionID: "RSU"
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+        - Voidborn
+    - !type:CharacterTraitRequirement
+      inverted: true
+      traits:
+        - Muted
+        - Blindness
+        - Pacifist
+        - WheelchairBound
+  special:
+  - !type:AddComponentSpecial
+    components:
+      - type: HullrotFaction
+        faction: RSU
+      - type: ChatRank
+        rank: crescent-rank-pfc
+      - type: LanguageAdder
+        addSpoken:
+          - Dockta
+        addUnderstood:
+          - Dockta
+  access:
+  - Maintenance
+  - NCWLGeneral
+  - External
+  - Mercenary # Frontier
+  - Captain # Frontier
+
+- type: playTimeTracker
+  id: JobSoldierRSU
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconSoldierRSU
+  icon:
+    sprite: /Textures/_Crescent/Interface/Misc/job_icons.rsi
+    state: Commissar
+
+- type: startingGear
+  id: SoldierRSUGear
+  equipment:
+    shoes: ClothingShoesBootsCombat
+    jumpsuit: ClothingUniformJumpsuitNCWL
+    id: NCWLHomeguardSoldatPDA
+    outerClothing: ClothingOuterArmorNCWLHeavyCarapace
+    pocket1: WeaponPistolComrade
+    back: ClothingBackpackNCWL
+    gloves: ClothingHandsGlovesCombat
+    head: ClothingHeadHelmetNCWLBasic
+    mask: ClothingMaskNCWLGasmask
+    ears: ClothingHeadsetNCWL
+    belt: ClothingBeltNCWLPouches
+  storage:
+    belt:
+      - Flash
+      - Tourniquet
+      - MagazinePistol
+      - CombatKnife
+      - Zipties

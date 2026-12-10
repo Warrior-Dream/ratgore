@@ -26,7 +26,8 @@
   - MarshalCMM
   - Spacer
   - GliessianDockhand
-  editorHidden: false
+  editorHidden: true
+  primary: false
 
 - type: department
   id: Command
@@ -55,6 +56,7 @@
   color: "#52B4E9"
   weight: -93
   editorHidden: true
+  primary: false
 
 - type: department
   id: Security
@@ -68,6 +70,7 @@
   - SecurityOfficer
   - Warden
   editorHidden: true
+  primary: false
 
 - type: department
   id: Epistemics
@@ -104,7 +107,8 @@
   - IndustryTaskmasterNCWL
   - ArtificerNCWL
   - WorkerNCWL
-  editorHidden: false
+  editorHidden: true
+  primary: false
 
 - type: department
   id: NCSP
@@ -124,7 +128,8 @@
   - CyberdawnTechNCSP
   - ForemanNCSP
   - ShipbreakerNCSP
-  editorHidden: false
+  editorHidden: true
+  primary: false
 
 - type: department
   id: DSM
@@ -149,7 +154,8 @@
   - ArchmaesterDSM
   # - RegentEmpireDSM # rat-change | To Odleer: DELETE LATER
   # - PretorianKnightDSM # rat-change | To Odleer: DELETE LATER
-  editorHidden: false
+  editorHidden: true
+  primary: false
 
 - type: department
   id: SRM
@@ -163,6 +169,7 @@
   - MontagneSRM
   - OverseerSRM
   editorHidden: true # i just like to see them for the numbers , SPCR 2025
+  primary: false
 
 - type: department
   id: SHI
@@ -178,7 +185,8 @@
   - MedtechSHI
   #- BoardHRSHI
   - HosSHI
-  editorHidden: false
+  editorHidden: true
+  primary: false
 
 #- type: department
 #  id: CMM
@@ -210,7 +218,8 @@
   - BeltrunnerTAP
   - DraugrTAP
   - ServileTAP
-  editorHidden: false
+  editorHidden: true
+  primary: false
 
 - type: department
   id: ATH
@@ -254,6 +263,7 @@
   - ConscriptShipCaptainNCWL
   - ConscriptShipCrewNCWL
   editorHidden: true
+  primary: false
 
 - type: department
   id: DSM-W
@@ -273,3 +283,26 @@
   - ConscriptShipCaptainDSM
   - ConscriptShipCrewDSM
   editorHidden: true
+  primary: false
+
+# WD-Event start
+- type: department
+  id: URW
+  description: "Покажите макакам и второсортным расам, кто здесь хозяин. Одолейте всех, кто встанет на пути и гордо объявите о своей великой победе."
+  color: "#9f9f9f"
+  weight: 16
+  roles:
+  - CommanderURW
+  - SoldierURW
+  editorHidden: false
+
+- type: department
+  id: RSU
+  description: "Нанесите превентивный удар по противнику. Приведите РУС к триумфальной победе."
+  color: "#ca9325"
+  weight: 14
+  roles:
+  - CommanderRSU
+  - SoldierRSU
+  editorHidden: false
+# WD-Event end
