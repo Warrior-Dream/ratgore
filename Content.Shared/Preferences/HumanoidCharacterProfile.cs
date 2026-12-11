@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Text.RegularExpressions;
 using Content.Shared._Art.TTS; // Art-TTS
+using Content.Shared._WD.Roles;
 using Content.Shared.CCVar;
 using Content.Shared.Clothing.Loadouts.Prototypes;
 using Content.Shared.Clothing.Loadouts.Systems;
@@ -34,12 +35,7 @@ public sealed partial class HumanoidCharacterProfile : ICharacterProfile
 
     /// Job preferences for initial spawn
     [DataField]
-    private Dictionary<string, JobPriority> _jobPriorities = new()
-    {
-        {
-            SharedGameTicker.FallbackOverflowJob, JobPriority.High
-        },
-    };
+    private Dictionary<string, JobPriority> _jobPriorities = new();
 
     /// Antags we have opted in to
     [DataField]
@@ -281,7 +277,15 @@ public sealed partial class HumanoidCharacterProfile : ICharacterProfile
             Employer = SharedHumanoidAppearanceSystem.DefaultEmployer,
             Lifepath = SharedHumanoidAppearanceSystem.DefaultLifepath,
             BankBalance = DefaultBalance,
+            _jobPriorities = DefaultJobPriorities(prototypeManager),
         };
+    }
+
+    /// Initial job priorities of a new character: the base game role (see <see cref="BaseGameRolePrototype"/>) on High.
+    private static Dictionary<string, JobPriority> DefaultJobPriorities(IPrototypeManager prototypeManager)
+    {
+        var baseRole = prototypeManager.GetBaseGameRole().RoleId;
+        return new() { { baseRole.Id, JobPriority.High } };
     }
 
     // TODO: This should eventually not be a visual change only.
@@ -352,6 +356,7 @@ public sealed partial class HumanoidCharacterProfile : ICharacterProfile
             Employer = SharedHumanoidAppearanceSystem.DefaultEmployer,
             Lifepath = SharedHumanoidAppearanceSystem.DefaultLifepath,
             BankBalance = DefaultBalance,
+            _jobPriorities = DefaultJobPriorities(prototypeManager),
         };
     }
 

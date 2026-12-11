@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Client._Crescent;
+using Content.Shared._WD.Roles;
 using Content.Client.Guidebook;
 using Content.Client.Humanoid;
 using Content.Client.Inventory;
@@ -273,7 +274,7 @@ public sealed class LobbyUIController : UIController, IOnStateEntered<LobbyState
     public JobPrototype GetPreferredJob(HumanoidCharacterProfile profile)
     {
         var highPriorityJob = profile.JobPriorities.FirstOrDefault(p => p.Value == JobPriority.High).Key;
-        return _prototypeManager.Index<JobPrototype>(highPriorityJob ?? SharedGameTicker.FallbackOverflowJob);
+        return _prototypeManager.Index<JobPrototype>(highPriorityJob ?? _prototypeManager.GetBaseGameRole().RoleId.Id);
     }
 
     public void RemoveDummyClothes(EntityUid dummy)
