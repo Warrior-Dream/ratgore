@@ -44,6 +44,10 @@
           - Captain
           availableJobs:
             Captain: [ -1, -1 ]
+            CommanderURW: [ -1, -1 ]
+            SoldierURW: [ -1, -1 ]
+            CommanderRSU: [ -1, -1 ]
+            SoldierRSU: [ -1, -1 ]
 #            LevymanDSM: [ -1, -1 ]
 #            InfanteerNCSP: [ -1, -1 ]
 #            PartisanNCWL: [ -1, -1 ]

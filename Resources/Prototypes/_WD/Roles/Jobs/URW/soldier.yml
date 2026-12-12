@@ -50,11 +50,11 @@
 - type: startingGear
   id: SoldierURWGear
   equipment:
-    id: TemplarPDA
-    ears: ClothingHeadsetEmpire
-    jumpsuit: ClothingUniformJumpsuitImperialCombat
+    id: PDASoldierURW
+    ears: URWHeadset
+    jumpsuit: ClothingUniformJumpsuitMilitaryContractorTac
     back: ClothingBackpackDSM
-    shoes: ClothingShoesBootsJack
+    shoes: ClothingShoesBootsCombatFilled
     gloves: ClothingHandsGlovesImperialLonggloves
     pocket1: WeaponPistolNeoVolker
     pocket2: RomaineBible
@@ -66,3 +66,83 @@
       - MagazineMagnum
       - CombatKnife
       - Zipties
+
+- type: entity
+  parent: [BasePDA, StreeCredRedeemableLow]
+  id: PDASoldierURW
+  name: ПДА УПМ
+  description: Пропитан шовенизмом.
+  components:
+  - type: Sprite
+    sprite: _WD/Objects/Devices/pda.rsi
+  - type: Pda
+    id: URWIDCard
+    sprite: _WD/Objects/Devices/pda.rsi
+    state: pda-urw
+  - type: PdaBorderColor
+    borderColor: "#19191c"
+    accentHColor: "#eeeeee"
+  - type: Icon
+    state: pda-urw
+  - type: CartridgeLoader
+    preinstalled:
+      - CrewManifestCartridge
+      - NotekeeperCartridge
+      - NanoChatCartridge # DeltaV
+
+- type: entity
+  parent: IDCardStandard
+  id: URWIDCard
+  name: ID карта УПМ
+  description: Карта, используемая для получения доступа в различные отделы.
+  components:
+  - type: Sprite
+    layers:
+    - state: black
+    - state: gladiator
+    - state: subdepartment
+  - type: PresetIdCard
+    job: SoldierURW
+
+- type: radioChannel
+  id: URWChannel
+  name: УПМ
+  keycode: 'у'
+  frequency: 1488
+  color: "#dbdbdb"
+  longRange: true
+
+- type: entity
+  parent: EncryptionKey
+  id: URWEncryptionKey
+  name: ключ шифрования УПМ
+  description: Ключ шифрования, дающий доступ к засекреченному каналу УПМ.
+  components:
+  - type: EncryptionKey
+    channels:
+    - URWChannel
+    defaultChannel: URWChannel
+  - type: Item
+    sprite: Objects/Devices/encryption_keys.rsi
+  - type: Sprite
+    sprite: Objects/Devices/encryption_keys.rsi
+    layers:
+    - state: crypt_red
+    - state: pirate_label
+
+- type: entity
+  parent: ClothingHeadset
+  id: URWHeadset
+  name: гарнитура УПМ
+  description: Обычное устройство связи для коммуникации с другими Унатхами.
+  components:
+  - type: Sprite
+    state: icon
+    sprite: DeltaV/Clothing/Ears/Headsets/justice.rsi
+  - type: Clothing
+    sprite: DeltaV/Clothing/Ears/Headsets/justice.rsi
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - URWEncryptionKey
+      - EncryptionKeyTraffic

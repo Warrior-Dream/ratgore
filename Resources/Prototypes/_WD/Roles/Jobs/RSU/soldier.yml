@@ -4,7 +4,7 @@
   description: "Добро пожаловать в славные армейские ряды, товарищ! Неси наши общие идеи всему, что только повстречаешь на своём пути."
   playTimeTracker: JobSoldierRSU
   startingGear: SoldierRSUGear
-  weight: 3
+  weight: 0
   alwaysUseSpawner: true
   requireAdminNotify: false
   icon: "JobIconSoldierRSU"
@@ -56,17 +56,17 @@
 - type: startingGear
   id: SoldierRSUGear
   equipment:
-    shoes: ClothingShoesBootsCombat
-    jumpsuit: ClothingUniformJumpsuitNCWL
-    id: NCWLHomeguardSoldatPDA
-    outerClothing: ClothingOuterArmorNCWLHeavyCarapace
-    pocket1: WeaponPistolComrade
-    back: ClothingBackpackNCWL
+    shoes: ClothingShoesBootsCombatFilled
+    jumpsuit: ClothingUniformJumpsuitOperative
+    id: PDASoldierURW
+#    outerClothing: ClothingOuterArmorNCWLHeavyCarapace
+#    pocket1: WeaponPistolComrade
+#    back: ClothingBackpackNCWL
     gloves: ClothingHandsGlovesCombat
-    head: ClothingHeadHelmetNCWLBasic
-    mask: ClothingMaskNCWLGasmask
-    ears: ClothingHeadsetNCWL
-    belt: ClothingBeltNCWLPouches
+#    head: ClothingHeadHelmetNCWLBasic
+#    mask: ClothingMaskNCWLGasmask
+    ears: RSUHeadset
+#    belt: ClothingBeltNCWLPouches
   storage:
     belt:
       - Flash
@@ -74,3 +74,75 @@
       - MagazinePistol
       - CombatKnife
       - Zipties
+
+- type: entity
+  parent: PDASoldierURW
+  id: PDASoldierRSU
+  name: ПДА РУС
+  description: Пахнет потом и кровью.
+  components:
+  - type: Pda
+    id: RSUIDCard
+    state: pda-rsu
+  - type: PdaBorderColor
+    borderColor: "#19191c"
+    accentVColor: "#d7a009"
+  - type: Icon
+    state: pda-rsu
+
+- type: entity
+  parent: IDCardStandard
+  id: RSUIDCard
+  name: ID карта РУС
+  description: Карта, используемая для получения доступа в различные отделы.
+  components:
+  - type: Sprite
+    layers:
+    - state: prisoner
+    - state: death
+      color: "#8f150f"
+  - type: PresetIdCard
+    job: SoldierRSU
+
+- type: radioChannel
+  id: RSUChannel
+  name: РУС
+  keycode: 'р'
+  frequency: 0512
+  color: "#e39b20"
+  longRange: true
+
+- type: entity
+  parent: EncryptionKey
+  id: RSUEncryptionKey
+  name: ключ шифрования РУС
+  description: Ключ шифрования, дающий доступ к засекреченному каналу РУС.
+  components:
+  - type: EncryptionKey
+    channels:
+    - RSUChannel
+    defaultChannel: RSUChannel
+  - type: Item
+    sprite: _WD/Objects/Devices/rsu_encryption_key.rsi
+  - type: Sprite
+    sprite: _WD/Objects/Devices/rsu_encryption_key.rsi
+    layers:
+    - state: encryption_key
+    scale: 0.5, 0.5
+
+- type: entity
+  parent: ClothingHeadset
+  id: RSUHeadset
+  name: гарнитура РУС
+  description: Обычное устройство связи для коммуникации со своими товарищами.
+  components:
+  - type: Sprite
+    state: icon
+    sprite: _WD/Clothing/Ears/rsu_headset.rsi
+  - type: Clothing
+    sprite: _WD/Clothing/Ears/rsu_headset.rsi
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - RSUEncryptionKey
+      - EncryptionKeyTraffic

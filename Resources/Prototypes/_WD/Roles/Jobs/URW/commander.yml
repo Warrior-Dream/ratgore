@@ -9,6 +9,7 @@
   requireAdminNotify: false
   icon: "JobIconCommanderURW"
   supervisors: "Самому себе"
+  chatNameColor: "#dbdbdb"
   chatAmplification:
     bubbleScale: 1.08
     shoutBubbleScale: 1.3
@@ -55,10 +56,10 @@
 - type: startingGear
   id: CommanderURWGear
   equipment:
-    id: KnightPDA
-    ears: ClothingHeadsetEmpire
+    id: PDACommanderURW
+    ears: URWHeadsetFull
     jumpsuit: ClothingUniformJumpsuitImperialCombat
-    shoes: ClothingShoesBootsImperialJackboots
+    shoes: ClothingShoesBootsCombatFilled
     back: ClothingBackpackDSM
     head: ClothingHeadHelmetImperialKnightCommanderHelmet
     outerClothing: ClothingOuterArmorImperialArmorPrestige
@@ -73,3 +74,35 @@
       - MagazineMagnum
       - CombatKnife
       - Zipties
+
+- type: entity
+  parent: PDASoldierURW
+  id: PDACommanderURW
+  components:
+  - type: Pda
+    id: URWComIDCard
+
+- type: entity
+  parent: IDCardStandard
+  id: URWComIDCard
+  name: ID карта командира УПМ
+  description: Карта, используемая для получения доступа в различные отделы.
+  components:
+  - type: Sprite
+    layers:
+    - state: black
+    - state: syndicate
+    - state: subdepartment
+  - type: PresetIdCard
+    job: CommanderURW
+
+- type: entity
+  parent: URWHeadset
+  id: URWHeadsetFull
+  name: полноразмерная гарнитура УПМ
+  description: Обычное устройство связи для коммуникации с другими Унатхами.
+  components:
+  - type: Sprite
+    state: icon_alt
+  - type: Clothing
+    equippedPrefix: alt

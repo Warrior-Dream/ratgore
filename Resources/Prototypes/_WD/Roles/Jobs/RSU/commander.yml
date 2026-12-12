@@ -1,7 +1,7 @@
 - type: job
   id: CommanderRSU
   name: "Командир РУС"
-  description: "Тебе в командование дали целую группу бойцов, это что-то да значит. Приведи этих бездарей, то есть свой личный состав к победе!"
+  description: "Тебе под командование дали целую группу бойцов, это что-то да значит. Приведи этих бездарей, то есть свой личный состав к победе!"
   playTimeTracker: JobCommanderRSU
   startingGear: CommanderRSUGear
   weight: 2
@@ -20,9 +20,8 @@
     - !type:FactionRequirement
       factionID: "RSU"
     - !type:CharacterSpeciesRequirement
-      inverted: true
       species:
-        - Voidborn
+        - Human
     - !type:CharacterTraitRequirement
       inverted: true
       traits:
@@ -62,9 +61,9 @@
 - type: startingGear
   id: CommanderRSUGear
   equipment:
-    shoes: ClothingShoesBootsCombat
-    jumpsuit: ClothingUniformJumpsuitNCWL
-    id: NCWLHomeguardSquadCaptainPDA
+    shoes: ClothingShoesBootsCombatFilled
+    jumpsuit: ClothingUniformJumpsuitOperative
+    id: PDACommanderRSU
     outerClothing: ClothingOuterArmorNCWLCarapaceKapitan
     belt: ClothingBeltNCWLPouches
     pocket1: WeaponPistolT91
@@ -72,7 +71,7 @@
     gloves: ClothingHandsGlovesCombat
     head: ClothingHeadHatNCWLBeret
     mask: ClothingMaskNCWLGasmask
-    ears: ClothingHeadsetNCWLCommand
+    ears: RSUHeadsetFull
     eyes: ClothingEyesHudSecurity
   storage:
     back:
@@ -80,3 +79,35 @@
       - Tourniquet
       - Zipties
       - CombatKnife
+
+- type: entity
+  parent: PDASoldierRSU
+  id: PDACommanderRSU
+  components:
+  - type: Pda
+    id: RSUComIDCard
+
+- type: entity
+  parent: IDCardStandard
+  id: RSUComIDCard
+  name: ID карта командира РУС
+  description: Карта, используемая для получения доступа в различные отделы.
+  components:
+  - type: Sprite
+    layers:
+    - state: prisoner
+    - state: captain
+      color: "#8f150f"
+  - type: PresetIdCard
+    job: CommanderRSU
+
+- type: entity
+  parent: RSUHeadset
+  id: RSUHeadsetFull
+  name: полноразмерная гарнитура РУС
+  description: Обычное устройство связи для коммуникации со своими товарищами.
+  components:
+  - type: Sprite
+    state: icon_alt
+  - type: Clothing
+    equippedPrefix: alt

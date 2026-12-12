@@ -240,4 +240,19 @@
   icon:
     sprite: /Textures/_WD/faction_icons.rsi
     state: rsu
+
+- type: faction
+  name: "Мародёрско-Гвардейское Единство"
+  id: MGU
+  descriptionPrefix: |
+    МИНИМАЛЬНОЕ ВРЕМЯ ИГРЫ: НЕТ
+  buttonColor: DarkRed
+  description: |
+    Пираты
+  color: "#9FED58"
+  weight: 11
+  enabled: true
+  icon:
+    sprite: /Textures/_WD/faction_icons.rsi
+    state: rsu
 # WD-Event end
