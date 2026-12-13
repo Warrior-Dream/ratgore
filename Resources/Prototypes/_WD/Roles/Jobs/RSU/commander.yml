@@ -47,6 +47,9 @@
   - External
   - Mercenary # Frontier
   - Captain # Frontier
+  - Medical
+  - NCWLCommand
+  - NCWLArmory
 
 - type: playTimeTracker
   id: JobCommanderRSU
@@ -123,16 +126,39 @@
 - type: entity
   parent: ClothingOuterArmorNCWLCarapaceKapitan
   id: ClothingOuterArmorRSUOfficerCoat
-  name: офицерский китель РУС
-  description: Китель, который удостоин носить каждый офицер ВС РУС.
+  name: бронированный офицерский плащ РУС
+  description: Плащ с бронепластинами для офицерского состава РУС.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/OuterClothing/rsuofficercoat.rsi
+  - type: Clothing
+    sprite: _WD/Clothing/OuterClothing/rsuofficercoat.rsi
+  - type: ClothingSpeedModifier
+    walkModifier: 0.95
+    sprintModifier: 0.95
 
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatBeretRSUOfficer
   name: офицерский берет РУС
-  description: Берет офицеров РУС с тремя звездами революции.
+  description: Берет офицеров РУС с тремя звёздами революции.
   components:
   - type: Sprite
     sprite: _WD/Clothing/Head/beret_rsu.rsi
   - type: Clothing
     sprite: _WD/Clothing/Head/beret_rsu.rsi
+
+- type: entity
+  id: SuitStorageRSUCommander
+  parent: SuitStorageBase
+  name: хранилище скафандра
+  description: Необычное высокотехнологичное хранилище, предназначенное для хранения космических скафандров.
+  suffix: РУС, Командир
+  components:
+  - type: StorageFill
+    contents:
+#        - id: ClothingOuterHardsuitURWHigh
+        - id: ClothingShoesBootsMagRSUFilled
+        - id: OxygenTankFilled
+  - type: AccessReader
+    access: [["NCWLCommand"]]

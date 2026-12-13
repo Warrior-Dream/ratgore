@@ -42,6 +42,7 @@
   - External
   - Mercenary # Frontier
   - Captain # Frontier
+  - Medical
 
 - type: playTimeTracker
   id: JobSoldierRSU
@@ -179,13 +180,24 @@
   description: Модульный боевой скафандр, разработанный "Шиногарой". Конкретно этот скафандр был куплен РУС и перекрашен в соответствующие цвета.
   components:
   - type: Sprite
-    sprite: _Crescent/Clothing/SHI/OuterClothing/corpsec.rsi
+    sprite: _WD/Clothing/OuterClothing/rsusvbt.rsi
   - type: Clothing
-    sprite: _Crescent/Clothing/SHI/OuterClothing/corpsec.rsi
+    sprite: _WD/Clothing/OuterClothing/rsusvbt.rsi
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitCorpsecRSU
   - type: ClothingAddFaction
     faction: RSU
+  - type: ClothingSpeedModifier
+    walkModifier: 0.70
+    sprintModifier: 0.60
+  - type: DegradeableArmor
+    initialModifiers:
+      flatReductions:
+        Blunt: 25
+        Slash: 35
+        Piercing: 75
+        Heat: 20
+        Caustic: 15
 
 - type: entity
   parent: ClothingHeadHelmetHardsuitCorpsec
@@ -195,9 +207,9 @@
   description: Пригодная защита для вашего хрупкого черепа.
   components:
   - type: Sprite
-    sprite: _Crescent/Clothing/SHI/Head/corpsec.rsi
+    sprite: _WD/Clothing/Head/rsusvbt.rsi
   - type: Clothing
-    sprite: _Crescent/Clothing/SHI/Head/corpsec.rsi
+    sprite: _WD/Clothing/Head/rsusvbt.rsi
   - type: PointLight
     radius: 6
     color: "#ffffff"
@@ -209,13 +221,24 @@
   description: Облегчённый модульный боевой скафандр линейки SVBT, разработанный корпорацией "Шиногара". Конкретно этот скафандр был куплен РУС для использования обычными пехотинцами.
   components:
   - type: Sprite
-    sprite: _Crescent/Clothing/NCWL/OuterClothing/infantryhardsuit.rsi
+    sprite: _WD/Clothing/OuterClothing/rsusvbtl.rsi
   - type: Clothing
-    sprite: _Crescent/Clothing/NCWL/OuterClothing/infantryhardsuit.rsi
+    sprite: _WD/Clothing/OuterClothing/rsusvbtl.rsi
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitInfantryRSU
   - type: ClothingAddFaction
     faction: RSU
+  - type: ClothingSpeedModifier
+    walkModifier: 0.80
+    sprintModifier: 0.70
+  - type: DegradeableArmor
+    initialModifiers:
+      flatReductions:
+        Blunt: 20
+        Slash: 15
+        Piercing: 50
+        Heat: 5
+        Caustic: 5
 
 - type: entity
   parent: ClothingHeadHelmetHardsuitNCWLInfantry
@@ -225,9 +248,102 @@
   description: Пригодная защита для вашего хрупкого черепа.
   components:
   - type: Sprite
-    sprite: _Crescent/Clothing/NCWL/Head/infantryhelm.rsi
+    sprite: _WD/Clothing/Head/rsusvbtl.rsi
   - type: Clothing
-    sprite: _Crescent/Clothing/NCWL/Head/infantryhelm.rsi
+    sprite: _WD/Clothing/Head/rsusvbtl.rsi
   - type: PointLight
     radius: 6
     color: "#e86d3c"
+
+- type: entity
+  parent: ClothingOuterHardsuitInfantryRSU
+  id: ClothingOuterHardsuitMedicalRSU
+  name: РУС медико-боевой скафандр SVBT-LM
+  description: Облегчённый модульный боевой скафандр линейки SVBT, а если быть точнее, то его кустарная модификация. Умельцы из РУС облегчили этот скафандр, немного повысив скорость передвижения для своих бравых ангелов-хранителей. И более мощные прожекторы вмонтировать не забыли! Имеет медицинские знаки отличия.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/OuterClothing/rsusvbtlm.rsi
+  - type: Clothing
+    sprite: _WD/Clothing/OuterClothing/rsusvbtlm.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ClothingHeadHelmetHardsuitMedicalRSU
+  - type: ClothingAddFaction
+    faction: RSU
+  - type: ClothingSpeedModifier
+    walkModifier: 0.85
+    sprintModifier: 0.80
+  - type: DegradeableArmor
+    initialModifiers:
+      flatReductions:
+        Blunt: 5
+        Slash: 10
+        Piercing: 45
+        Heat: 5
+        Caustic: 10
+
+- type: entity
+  parent: ClothingHeadHelmetHardsuitNCWLInfantry
+  id: ClothingHeadHelmetHardsuitMedicalRSU
+  categories: [ HideSpawnMenu ]
+  name: шлем медико-боевого скафандра SVBT-LM
+  description: Пригодная защита для вашего хрупкого черепа. Ярко светит.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/Head/rsusvbtlm.rsi
+  - type: Clothing
+    sprite: _WD/Clothing/Head/rsusvbtlm.rsi
+  - type: PointLight
+    radius: 6
+    color: "#e86d3c"
+
+- type: entity
+  parent: ClothingShoesBootsMagNCWLFilled
+  id: ClothingShoesBootsMagRSUFilled
+  name: социалистические боевые магнитные сапоги
+  description: Боевые магнитные сапоги, часто используемые при работе в открытом космосе и в отсутствии гравитации на космических объектах.
+
+# ХРАНИЛИЩА
+- type: entity
+  id: SuitStorageRSUInfantry
+  parent: SuitStorageBase
+  name: хранилище скафандра
+  description: Необычное высокотехнологичное хранилище, предназначенное для хранения космических скафандров.
+  suffix: РУС, SVBT-L
+  components:
+  - type: StorageFill
+    contents:
+        - id: ClothingOuterHardsuitInfantryRSU
+        - id: ClothingShoesBootsMagRSUFilled
+        - id: OxygenTankFilled
+  - type: AccessReader
+    access: [["NCWLGeneral"]]
+
+- type: entity
+  id: SuitStorageRSUHigh
+  parent: SuitStorageBase
+  name: хранилище скафандра
+  description: Необычное высокотехнологичное хранилище, предназначенное для хранения космических скафандров.
+  suffix: РУС, SVBT-2
+  components:
+  - type: StorageFill
+    contents:
+        - id: ClothingOuterHardsuitHighsecRSU
+        - id: ClothingShoesBootsMagRSUFilled
+        - id: OxygenTankFilled
+  - type: AccessReader
+    access: [["NCWLGeneral"]]
+
+- type: entity
+  id: SuitStorageRSUMedic
+  parent: SuitStorageBase
+  name: хранилище скафандра
+  description: Необычное высокотехнологичное хранилище, предназначенное для хранения космических скафандров.
+  suffix: РУС, SVBT-LM
+  components:
+  - type: StorageFill
+    contents:
+        - id: ClothingOuterHardsuitMedicalRSU
+        - id: ClothingShoesBootsMagRSUFilled
+        - id: OxygenTankFilled
+  - type: AccessReader
+    access: [["NCWLArmory"]]

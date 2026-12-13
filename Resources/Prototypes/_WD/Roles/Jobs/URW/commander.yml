@@ -42,6 +42,9 @@
   - External
   - Mercenary # Frontier
   - Captain # Frontier
+  - Medical
+  - EmpireNoble
+  - EmpireGovernor
 
 - type: playTimeTracker
   id: JobCommanderURW
@@ -65,7 +68,7 @@
     outerClothing: ClothingOuterArmorURWOfficerCoat
     gloves: ClothingHandsGlovesCombat
     pocket1: WeaponPistolSmartpistol
-#    pocket2: RomaineBible
+    pocket2: ClothingMaskURWGasmask
     belt: ClothingBeltAssault
     neck: ClothingNeckIFFNeutral
   storage:
@@ -125,3 +128,34 @@
   id: ClothingOuterArmorURWOfficerCoat
   name: бронированный офицерский плащ УПМ
   description: Плащ с бронепластинами и подсумками для офицерского состава УПМ.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/OuterClothing/urwofficercoat.rsi
+  - type: Clothing
+    sprite: _WD/Clothing/OuterClothing/urwofficercoat.rsi
+  - type: ClothingSpeedModifier
+    walkModifier: 0.95
+    sprintModifier: 0.95
+  - type: DegradeableArmor
+    initialModifiers:
+      flatReductions:
+        Blunt: 35
+        Slash: 25
+        Piercing: 60
+        Heat: 25
+        Caustic: 25
+
+- type: entity
+  id: SuitStorageURWCommander
+  parent: SuitStorageBase
+  suffix: УПМ, Ликвидатор
+  name: хранилище скафандра
+  description: Необычное высокотехнологичное хранилище, предназначенное для хранения космических скафандров.
+  components:
+  - type: StorageFill
+    contents:
+#        - id: ClothingOuterHardsuitURWHigh
+        - id: ClothingShoesBootsMagURWFilled
+        - id: OxygenTankFilled
+  - type: AccessReader
+    access: [["EmpireNoble"]]
