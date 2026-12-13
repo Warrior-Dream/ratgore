@@ -57,23 +57,20 @@
   id: SoldierRSUGear
   equipment:
     shoes: ClothingShoesBootsCombatFilled
-    jumpsuit: ClothingUniformJumpsuitOperative
+    jumpsuit: ClothingUniformJumpsuitRSU
     id: PDASoldierURW
 #    outerClothing: ClothingOuterArmorNCWLHeavyCarapace
-#    pocket1: WeaponPistolComrade
-#    back: ClothingBackpackNCWL
+    pocket1: WeaponPistolRongyu
+    pocket2: ClothingMaskRSUGasmask
+    back: ClothingBackpackMessengerRSU
     gloves: ClothingHandsGlovesCombat
-#    head: ClothingHeadHelmetNCWLBasic
-#    mask: ClothingMaskNCWLGasmask
     ears: RSUHeadset
-#    belt: ClothingBeltNCWLPouches
+    belt: ClothingBeltTacticalRig
+    neck: ClothingNeckIFFRed
   storage:
     belt:
-      - Flash
       - Tourniquet
-      - MagazinePistol
-      - CombatKnife
-      - Zipties
+      - MagazinePistol6mm
 
 - type: entity
   parent: PDASoldierURW
@@ -87,6 +84,7 @@
   - type: PdaBorderColor
     borderColor: "#19191c"
     accentVColor: "#d7a009"
+    accentHColor: "#19191c"
   - type: Icon
     state: pda-rsu
 
@@ -104,6 +102,7 @@
   - type: PresetIdCard
     job: SoldierRSU
 
+# КОММУНИКАЦИЯ
 - type: radioChannel
   id: RSUChannel
   name: РУС
@@ -146,3 +145,89 @@
       key_slots:
       - RSUEncryptionKey
       - EncryptionKeyTraffic
+
+# ПРИНАДЛЕЖНОСТИ
+- type: entity
+  parent: ClothingUniformJumpsuitOperative
+  id: ClothingUniformJumpsuitRSU
+  name: комбинезон РУС
+  description: Стандартный военный комбинезон. Прямо как у ваших братьев по оружию.
+
+- type: entity
+  parent: ClothingMaskNCWLGasmask
+  id: ClothingMaskRSUGasmask
+  name: противогаз революционеров
+  description: Противогаз с кевларовой дюротканью. Был куплен у каких-то предпринимателей.
+
+- type: entity
+  parent: ClothingBackpackMessengerSyndicate
+  id: ClothingBackpackMessengerRSU
+  name: сумка РУС
+  description: Маленькая сумка на спину.
+
+- type: entity
+  parent: ClothingBackpackDuffelNCWL
+  id: ClothingBackpackDuffelRSU
+  name: вещмешок РУС
+  description: Вещмешок на спину.
+
+# СКАФЫ
+- type: entity
+  parent: ClothingOuterHardsuitHighsec
+  id: ClothingOuterHardsuitHighsecRSU
+  name: РУС боевой скафандр SVBT-2
+  description: Модульный боевой скафандр, разработанный "Шиногарой". Конкретно этот скафандр был куплен РУС и перекрашен в соответствующие цвета.
+  components:
+  - type: Sprite
+    sprite: _Crescent/Clothing/SHI/OuterClothing/corpsec.rsi
+  - type: Clothing
+    sprite: _Crescent/Clothing/SHI/OuterClothing/corpsec.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ClothingHeadHelmetHardsuitCorpsecRSU
+  - type: ClothingAddFaction
+    faction: RSU
+
+- type: entity
+  parent: ClothingHeadHelmetHardsuitCorpsec
+  id: ClothingHeadHelmetHardsuitCorpsecRSU
+  categories: [ HideSpawnMenu ]
+  name: шлем боевого скафандра SVBT-2
+  description: Пригодная защита для вашего хрупкого черепа.
+  components:
+  - type: Sprite
+    sprite: _Crescent/Clothing/SHI/Head/corpsec.rsi
+  - type: Clothing
+    sprite: _Crescent/Clothing/SHI/Head/corpsec.rsi
+  - type: PointLight
+    radius: 6
+    color: "#ffffff"
+
+- type: entity
+  parent: ClothingOuterHardsuitNCWLInfantry
+  id: ClothingOuterHardsuitInfantryRSU
+  name: РУС боевой скафандр SVBT-L
+  description: Облегчённый модульный боевой скафандр линейки SVBT, разработанный корпорацией "Шиногара". Конкретно этот скафандр был куплен РУС для использования обычными пехотинцами.
+  components:
+  - type: Sprite
+    sprite: _Crescent/Clothing/NCWL/OuterClothing/infantryhardsuit.rsi
+  - type: Clothing
+    sprite: _Crescent/Clothing/NCWL/OuterClothing/infantryhardsuit.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ClothingHeadHelmetHardsuitInfantryRSU
+  - type: ClothingAddFaction
+    faction: RSU
+
+- type: entity
+  parent: ClothingHeadHelmetHardsuitNCWLInfantry
+  id: ClothingHeadHelmetHardsuitInfantryRSU
+  categories: [ HideSpawnMenu ]
+  name: шлем боевого скафандра SVBT-L
+  description: Пригодная защита для вашего хрупкого черепа.
+  components:
+  - type: Sprite
+    sprite: _Crescent/Clothing/NCWL/Head/infantryhelm.rsi
+  - type: Clothing
+    sprite: _Crescent/Clothing/NCWL/Head/infantryhelm.rsi
+  - type: PointLight
+    radius: 6
+    color: "#e86d3c"

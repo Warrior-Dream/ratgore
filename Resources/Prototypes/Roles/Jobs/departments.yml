@@ -299,7 +299,7 @@
 - type: department
   id: RSU
   description: "Нанесите превентивный удар по противнику. Приведите РУС к триумфальной победе."
-  color: "#ca9325"
+  color: "#ffa53f"
   weight: 14
   roles:
   - CommanderRSU

@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "license": "CC BY-ND",
-  "copyright": "...",
+  "license": "CC-BY-ND-3.0",
+  "copyright": "Sprited made by wiwok from Discord",
   "size": {
     "x": 281,
     "y": 53
@@ -12,6 +12,9 @@
         },
         {
             "name": "urw"
+        },
+        {
+            "name": "mgu"
         }
     ]
 }

@@ -9,7 +9,7 @@
   requireAdminNotify: false
   icon: "JobIconCommanderRSU"
   supervisors: "Самому себе"
-  chatNameColor: "#e39b20"
+  chatNameColor: "#ffa53f"
   chatAmplification:
     bubbleScale: 1.08
     shoutBubbleScale: 1.3
@@ -62,23 +62,25 @@
   id: CommanderRSUGear
   equipment:
     shoes: ClothingShoesBootsCombatFilled
-    jumpsuit: ClothingUniformJumpsuitOperative
+    jumpsuit: ClothingUniformJumpsuitRSUOfficer
     id: PDACommanderRSU
-    outerClothing: ClothingOuterArmorNCWLCarapaceKapitan
-    belt: ClothingBeltNCWLPouches
-    pocket1: WeaponPistolT91
-    back: ClothingBackpackNCWL
+    outerClothing: ClothingOuterArmorRSUOfficerCoat
+    belt: ClothingBeltTacticalRig
+    pocket1: WeaponPistolViper
+    pocket2: ClothingMaskRSUGasmask
+    back: ClothingBackpackMessengerRSU
     gloves: ClothingHandsGlovesCombat
-    head: ClothingHeadHatNCWLBeret
-    mask: ClothingMaskNCWLGasmask
+    head: ClothingHeadHatBeretRSUOfficer
     ears: RSUHeadsetFull
-    eyes: ClothingEyesHudSecurity
+#    eyes: ClothingEyesHudSecurity
+    neck: ClothingNeckIFFRed
   storage:
-    back:
+    belt:
       - Flash
       - Tourniquet
+      - MagazinePistol
       - Zipties
-      - CombatKnife
+      - Zipties
 
 - type: entity
   parent: PDASoldierRSU
@@ -111,3 +113,26 @@
     state: icon_alt
   - type: Clothing
     equippedPrefix: alt
+
+- type: entity
+  parent: ClothingUniformJumpsuitSolNavyDressOfficer
+  id: ClothingUniformJumpsuitRSUOfficer
+  name: офицерский китель РУС
+  description: Китель, который удостоин носить каждый офицер ВС РУС.
+
+- type: entity
+  parent: ClothingOuterArmorNCWLCarapaceKapitan
+  id: ClothingOuterArmorRSUOfficerCoat
+  name: офицерский китель РУС
+  description: Китель, который удостоин носить каждый офицер ВС РУС.
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatBeretRSUOfficer
+  name: офицерский берет РУС
+  description: Берет офицеров РУС с тремя звездами революции.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/Head/beret_rsu.rsi
+  - type: Clothing
+    sprite: _WD/Clothing/Head/beret_rsu.rsi

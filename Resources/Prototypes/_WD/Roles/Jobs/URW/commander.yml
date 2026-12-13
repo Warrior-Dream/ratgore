@@ -58,21 +58,22 @@
   equipment:
     id: PDACommanderURW
     ears: URWHeadsetFull
-    jumpsuit: ClothingUniformJumpsuitImperialCombat
+    jumpsuit: ClothingUniformJumpsuitURWOfficer
     shoes: ClothingShoesBootsCombatFilled
-    back: ClothingBackpackDSM
-    head: ClothingHeadHelmetImperialKnightCommanderHelmet
-    outerClothing: ClothingOuterArmorImperialArmorPrestige
-    gloves: ClothingHandsGlovesImperialLonggloves
-    pocket1: WeaponPistolNeoVolker
-    pocket2: RomaineBible
+    back: ClothingBackpackMessengerURW
+    head: ClothingHeadHatURWBeretOfficer
+    outerClothing: ClothingOuterArmorURWOfficerCoat
+    gloves: ClothingHandsGlovesCombat
+    pocket1: WeaponPistolSmartpistol
+#    pocket2: RomaineBible
     belt: ClothingBeltAssault
+    neck: ClothingNeckIFFNeutral
   storage:
     belt:
       - Flash
       - Tourniquet
-      - MagazineMagnum
-      - CombatKnife
+      - MagazinePistolSmartgun
+      - Zipties
       - Zipties
 
 - type: entity
@@ -106,3 +107,21 @@
     state: icon_alt
   - type: Clothing
     equippedPrefix: alt
+
+- type: entity
+  parent: ClothingHeadHatTCFLBeretSentinel
+  id: ClothingHeadHatURWBeretOfficer
+  name: офицерский берет
+  description: Берет офицеров УПМ.
+
+- type: entity
+  parent: ClothingUniformJumpsuitERTMailCarrier
+  id: ClothingUniformJumpsuitURWOfficer
+  name: офицерский комбинезон УПМ
+  description: Лёгкий комбинезон с офицерскими знаками различия.
+
+- type: entity
+  parent: ClothingOuterArmorAuthorityShocktrooper
+  id: ClothingOuterArmorURWOfficerCoat
+  name: бронированный офицерский плащ УПМ
+  description: Плащ с бронепластинами и подсумками для офицерского состава УПМ.
