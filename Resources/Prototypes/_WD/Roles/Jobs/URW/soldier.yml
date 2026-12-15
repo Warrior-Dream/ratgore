@@ -7,6 +7,7 @@
   weight: 0
   alwaysUseSpawner: true
   requireAdminNotify: false
+  chatNameColor: "#aeaeae"
   icon: "JobIconSoldierURW"
   supervisors: "Своему командиру"
   canBeAntag: false
@@ -46,7 +47,7 @@
   id: JobIconSoldierURW
   icon:
     sprite: /Textures/_Crescent/Interface/Misc/job_icons.rsi
-    state: Passenger
+    state: Highsec
 
 - type: startingGear
   id: SoldierURWGear
@@ -195,18 +196,6 @@
     sprite: _WD/Clothing/OuterClothing/urwarmor.rsi
 
 - type: entity
-  parent: ClothingOuterArmorURWLightBodyarmor
-  id: ClothingOuterArmorURWLightBodyarmorMed
-  name: пехотный бронежилет медика
-  suffix: УПМ
-  description: Окрашенный в цвет медика жилет из дюранити с кевларовым переплетением, с подбивкой из баллистического геля. Произведено на территории УПМ.
-  components:
-  - type: Sprite
-    sprite: _WD/Clothing/OuterClothing/urwarmor_med.rsi
-  - type: Clothing
-    sprite: _WD/Clothing/OuterClothing/urwarmor_med.rsi
-
-- type: entity
   parent: ClothingOuterArmorNCWLHeavyCarapace
   id: ClothingOuterArmorURWHeavyCarapace
   name: тяжёлый бронежилет националистов
@@ -258,29 +247,6 @@
     equipDelay: 1.0
     unequipDelay: 1.0
     sprite: _WD/Clothing/Head/urwhelmet_heavy.rsi
-
-- type: entity
-  parent: ClothingHeadHelmetSyndicateBasicInterdyne
-  id: ClothingHeadHelmetURWMedic
-  suffix: УПМ
-  name: баллистический шлем медика националистов
-  description: Облегчённый пехотный шлем из наноткани с кевларовыми бронепластинами. Оснащён медицинским HUD'ом.
-  components:
-  - type: ClothingSpeedModifier
-    sprintModifier: 1.02
-  - type: ShowHealthBars
-    damageContainers:
-    - Biological
-  - type: ShowHealthIcons
-    damageContainers:
-    - Biological
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 0.95
-        Slash: 0.95
-        Piercing: 0.95
-        Heat: 0.95
 
 # СКАФЫ
 - type: entity
@@ -340,47 +306,6 @@
         Caustic: 0.90
 
 - type: entity
-  parent: ClothingOuterHardsuitFishbed
-  id: ClothingOuterHardsuitURWMedical
-  name: УПМ медицинский скафандр LMS-15 'ANGEL'
-  description: Гражданская модификация скафандра LLS-14, разработанная по гос. плану для снабжения медицинских частей. Облегченная конструкция позволяет пользователю передвигаться быстрее, а более мощные световые модули на шлеме обеспечивают хорошое освещение в темноте. Массово используется как боевыми подразделениями, так и гражданскими медицинскими группами экстренного реагирования на территории УПМ.
-  components:
-  - type: Sprite
-    sprite: _WD/Clothing/OuterClothing/urwmedsuit.rsi
-  - type: Clothing
-    sprite: _WD/Clothing/OuterClothing/urwmedsuit.rsi
-  - type: ClothingAddFaction
-    faction: URW
-  - type: ToggleableClothing
-    clothingPrototype: ClothingHeadHelmetHardsuitURWMedical
-  - type: ClothingSpeedModifier
-    walkModifier: 0.90
-    sprintModifier: 0.85
-  - type: DegradeableArmor
-    initialModifiers:
-      flatReductions:
-        Blunt: 10
-        Slash: 10
-        Piercing: 35
-        Heat: 15
-        Caustic: 25
-
-- type: entity
-  parent: ClothingHeadHelmetHardsuitURWInfantry
-  id: ClothingHeadHelmetHardsuitURWMedical
-  categories: [ HideSpawnMenu ]
-  name: шлем скафандра ангела
-  description: Пригодная защита для вашего хрупкого черепа. Выполнено в дизайне УПМ. Ярко светит.
-  components:
-  - type: Sprite
-    sprite: _WD/Clothing/Head/urwmedsuithelmet.rsi
-  - type: Clothing
-    sprite: _WD/Clothing/Head/urwmedsuithelmet.rsi
-  - type: PointLight
-    radius: 6
-    color: "#525252"
-
-- type: entity
   parent: ClothingOuterHardsuitCenobite
   id: ClothingOuterHardsuitURWHigh
   name: УПМ боевой скафандр MLS-88 'GOLIATH'
@@ -432,7 +357,6 @@
   - type: Clothing
     sprite: _WD/Clothing/Feet/urw.rsi
 
-
 # ХРАНИЛИЩА
 - type: entity
   id: SuitStorageURWInfantry
@@ -463,18 +387,3 @@
         - id: OxygenTankFilled
   - type: AccessReader
     access: [["Empire"]]
-
-- type: entity
-  id: SuitStorageURWMedic
-  parent: SuitStorageBase
-  name: хранилище скафандра
-  description: Необычное высокотехнологичное хранилище, предназначенное для хранения космических скафандров.
-  suffix: УПМ, Ангел
-  components:
-  - type: StorageFill
-    contents:
-        - id: ClothingOuterHardsuitURWMedical
-        - id: ClothingShoesBootsMagURWFilled
-        - id: OxygenTankFilled
-  - type: AccessReader
-    access: [["EmpireGovernor"]]

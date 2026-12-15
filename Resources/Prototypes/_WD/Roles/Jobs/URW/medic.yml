@@ -1,0 +1,205 @@
+- type: job
+  id: MedicURW
+  name: "Медик УПМ"
+  description: "Спасай представителей великой расы прямо на поле боя. Слушайся своего командира и не дай потерям перевалить за рамки допустимого."
+  playTimeTracker: JobMedicURW
+  startingGear: MedicURWGear
+  weight: 1
+  alwaysUseSpawner: true
+  requireAdminNotify: false
+  icon: "JobIconMedicURW"
+  chatNameColor: "#40cc9d"
+  supervisors: "Своему командиру"
+  canBeAntag: false
+  requirements:
+    - !type:FactionRequirement
+      factionID: "URW"
+    - !type:CharacterSpeciesRequirement
+      species:
+        - Reptilian
+    - !type:CharacterTraitRequirement
+      inverted: true
+      traits:
+        - Muted
+        - Blindness
+        - Pacifist
+        - WheelchairBound
+  special:
+  - !type:AddComponentSpecial
+    components:
+      - type: CPRTraining
+      - type: SurgerySpeedModifier
+        speedModifier: 1.75
+      - type: HealingSpeedModifier
+        speedModifier: 2.0
+      - type: ChatRank
+        rank: crescent-rank-doc
+      - type: HullrotFaction
+        faction: URW
+  access:
+  - Maintenance
+  - Empire
+  - External
+  - Mercenary # Frontier
+  - Captain # Frontier
+  - Medical
+  - EmpireGovernor
+
+- type: playTimeTracker
+  id: JobMedicURW
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconMedicURW
+  icon:
+    sprite: /Textures/_Crescent/Interface/Misc/job_icons.rsi
+    state: Employee
+
+- type: startingGear
+  id: MedicURWGear
+  equipment:
+    id: PDAMedicURW
+    ears: URWHeadset
+    jumpsuit: ClothingUniformJumpsuitURW
+    back: ClothingBackpackMessengerURW
+    shoes: ClothingShoesBootsCombatFilled
+    gloves: ClothingHandsGlovesCombat
+    pocket1: WeaponPistolHimehabu
+    pocket2: ClothingMaskURWGasmask
+    belt: ClothingBeltAssault
+    neck: ClothingNeckIFFNeutral
+  storage:
+    belt:
+      - Tourniquet
+      - MagazinePistol
+
+- type: entity
+  parent: PDASoldierURW
+  id: PDAMedicURW
+  name: медицинский ПДА УПМ
+  description: Пропитан шовенизмом и запахом антисептика.
+  components:
+  - type: Pda
+    id: URWMedIDCard
+    state: pda-urw
+  - type: PdaBorderColor
+    accentVColor: "#40cc9d"
+  - type: Icon
+    state: pda-urw
+  - type: CartridgeLoader
+    preinstalled:
+      - CrewManifestCartridge
+      - NotekeeperCartridge
+      - NanoChatCartridge # DeltaV
+      - MedTekCartridge
+
+- type: entity
+  parent: IDCardStandard
+  id: URWMedIDCard
+  name: ID карта медика УПМ
+  description: Карта, используемая для получения доступа в различные отделы.
+  components:
+  - type: Sprite
+    layers:
+    - state: black
+    - state: department
+      color: "#40cc9d"
+    - state: medicaldoctor
+    - state: subdepartment
+      color: "#40cc9d"
+  - type: PresetIdCard
+    job: MedicURW
+
+# ПЕХОТНАЯ БРОНЯ
+- type: entity
+  parent: ClothingOuterArmorURWLightBodyarmor
+  id: ClothingOuterArmorURWLightBodyarmorMed
+  name: пехотный бронежилет медика
+  suffix: УПМ
+  description: Окрашенный в цвет медика жилет из дюранити с кевларовым переплетением, с подбивкой из баллистического геля. Произведено на территории УПМ.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/OuterClothing/urwarmor_med.rsi
+  - type: Clothing
+    sprite: _WD/Clothing/OuterClothing/urwarmor_med.rsi
+
+- type: entity
+  parent: ClothingHeadHelmetSyndicateBasicInterdyne
+  id: ClothingHeadHelmetURWMedic
+  suffix: УПМ
+  name: баллистический шлем медика националистов
+  description: Облегчённый пехотный шлем из наноткани с кевларовыми бронепластинами. Оснащён медицинским HUD'ом.
+  components:
+  - type: ClothingSpeedModifier
+    sprintModifier: 1.02
+  - type: ShowHealthBars
+    damageContainers:
+    - Biological
+  - type: ShowHealthIcons
+    damageContainers:
+    - Biological
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.95
+        Slash: 0.95
+        Piercing: 0.95
+        Heat: 0.95
+
+# СКАФЫ
+- type: entity
+  parent: ClothingOuterHardsuitFishbed
+  id: ClothingOuterHardsuitURWMedical
+  name: УПМ медицинский скафандр LMS-15 'ANGEL'
+  description: Гражданская модификация скафандра LLS-14, разработанная по гос. плану для снабжения медицинских частей. Облегченная конструкция позволяет пользователю передвигаться быстрее, а более мощные световые модули на шлеме обеспечивают хорошое освещение в темноте. Массово используется как боевыми подразделениями, так и гражданскими медицинскими группами экстренного реагирования на территории УПМ.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/OuterClothing/urwmedsuit.rsi
+  - type: Clothing
+    sprite: _WD/Clothing/OuterClothing/urwmedsuit.rsi
+  - type: ClothingAddFaction
+    faction: URW
+  - type: ToggleableClothing
+    clothingPrototype: ClothingHeadHelmetHardsuitURWMedical
+  - type: ClothingSpeedModifier
+    walkModifier: 0.90
+    sprintModifier: 0.85
+  - type: DegradeableArmor
+    initialModifiers:
+      flatReductions:
+        Blunt: 10
+        Slash: 10
+        Piercing: 35
+        Heat: 15
+        Caustic: 25
+
+- type: entity
+  parent: ClothingHeadHelmetHardsuitURWInfantry
+  id: ClothingHeadHelmetHardsuitURWMedical
+  categories: [ HideSpawnMenu ]
+  name: шлем скафандра ангела
+  description: Пригодная защита для вашего хрупкого черепа. Выполнено в дизайне УПМ. Ярко светит.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/Head/urwmedsuithelmet.rsi
+  - type: Clothing
+    sprite: _WD/Clothing/Head/urwmedsuithelmet.rsi
+  - type: PointLight
+    radius: 6
+    color: "#525252"
+
+# ХРАНИЛИЩА
+- type: entity
+  id: SuitStorageURWMedic
+  parent: SuitStorageBase
+  name: хранилище скафандра
+  description: Необычное высокотехнологичное хранилище, предназначенное для хранения космических скафандров.
+  suffix: УПМ, Ангел
+  components:
+  - type: StorageFill
+    contents:
+        - id: ClothingOuterHardsuitURWMedical
+        - id: ClothingShoesBootsMagURWFilled
+        - id: OxygenTankFilled
+  - type: AccessReader
+    access: [["EmpireGovernor"]]

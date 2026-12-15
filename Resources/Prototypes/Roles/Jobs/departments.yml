@@ -293,6 +293,7 @@
   weight: 16
   roles:
   - CommanderURW
+  - MedicURW
   - SoldierURW
   editorHidden: false
 
@@ -303,6 +304,7 @@
   weight: 14
   roles:
   - CommanderRSU
+  - CorpsmanRSU
   - SoldierRSU
   editorHidden: false
 # WD-Event end

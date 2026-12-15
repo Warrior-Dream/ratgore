@@ -43,10 +43,12 @@
           overflowJobs:
           - Captain
           availableJobs:
-            Captain: [ -1, -1 ]
+#            Captain: [ -1, -1 ]
             CommanderURW: [ -1, -1 ]
+            MedicURW: [ -1, -1 ]
             SoldierURW: [ -1, -1 ]
             CommanderRSU: [ -1, -1 ]
+            CorpsmanRSU: [ -1, -1 ]
             SoldierRSU: [ -1, -1 ]
 #            LevymanDSM: [ -1, -1 ]
 #            InfanteerNCSP: [ -1, -1 ]
