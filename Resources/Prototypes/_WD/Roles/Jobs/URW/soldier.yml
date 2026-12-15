@@ -171,12 +171,116 @@
   parent: ClothingMaskNCWLGasmask
   id: ClothingMaskURWGasmask
   name: противогаз националистов
-  description: "Произведено в УПМ."
+  suffix: УПМ
+  description: Противогаз с кевларовой дюротканью. Произведено на территории УПМ.
   components:
   - type: Sprite
     sprite: _WD/Clothing/Mask/urw.rsi
   - type: Clothing
     sprite: _WD/Clothing/Mask/urw.rsi
+
+# ПЕХОТНАЯ БРОНЯ
+- type: entity
+  parent: ClothingOuterArmorShinoharaArmor
+  id: ClothingOuterArmorURWLightBodyarmor
+  name: пехотный бронежилет
+  suffix: УПМ
+  description: Жилет из дюранити с кевларовым переплетением, с подбивкой из баллистического геля. Произведено на территории УПМ.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/OuterClothing/urwarmor.rsi
+  - type: Clothing
+    equipDelay: 1.5
+    unequipDelay: 1.5
+    sprite: _WD/Clothing/OuterClothing/urwarmor.rsi
+
+- type: entity
+  parent: ClothingOuterArmorURWLightBodyarmor
+  id: ClothingOuterArmorURWLightBodyarmorMed
+  name: пехотный бронежилет медика
+  suffix: УПМ
+  description: Окрашенный в цвет медика жилет из дюранити с кевларовым переплетением, с подбивкой из баллистического геля. Произведено на территории УПМ.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/OuterClothing/urwarmor_med.rsi
+  - type: Clothing
+    sprite: _WD/Clothing/OuterClothing/urwarmor_med.rsi
+
+- type: entity
+  parent: ClothingOuterArmorNCWLHeavyCarapace
+  id: ClothingOuterArmorURWHeavyCarapace
+  name: тяжёлый бронежилет националистов
+  suffix: УПМ
+  description: Тяжёлая стальная броня. Обеспечивает большую защиту.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/OuterClothing/urwarmor_heavy.rsi
+  - type: Clothing
+    equipDelay: 2.5
+    unequipDelay: 2.5
+    sprite: _WD/Clothing/OuterClothing/urwarmor_heavy.rsi
+  - type: ClothingSpeedModifier
+    walkModifier: 0.82
+    sprintModifier: 0.80
+  - type: DegradeableArmor
+    initialModifiers:
+      flatReductions:
+        Blunt: 30
+        Slash: 30
+        Piercing: 80
+        Heat: 25
+        Caustic: 15
+
+- type: entity
+  parent: ClothingHeadHelmetNCWLBasic
+  id: ClothingHeadHelmetURWBasic
+  suffix: УПМ
+  name: баллистический шлем националистов
+  description: Пехотный шлем из наноткани с кевларовыми бронепластинами.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/Head/urwhelmet.rsi
+  - type: Clothing
+    equipDelay: 0.5
+    unequipDelay: 0.5
+    sprite: _WD/Clothing/Head/urwhelmet.rsi
+
+- type: entity
+  parent: ClothingHeadHelmetNCWLHeavy
+  id: ClothingHeadHelmetURWHeavy
+  suffix: УПМ
+  name: тяжёлый шлем националистов
+  description: Тяжёлый пехотный шлем из наноткани с кевларовыми бронепластинами.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/Head/urwhelmet_heavy.rsi
+  - type: Clothing
+    equipDelay: 1.0
+    unequipDelay: 1.0
+    sprite: _WD/Clothing/Head/urwhelmet_heavy.rsi
+
+- type: entity
+  parent: ClothingHeadHelmetSyndicateBasicInterdyne
+  id: ClothingHeadHelmetURWMedic
+  suffix: УПМ
+  name: баллистический шлем медика националистов
+  description: Облегчённый пехотный шлем из наноткани с кевларовыми бронепластинами. Оснащён медицинским HUD'ом.
+  components:
+  - type: ClothingSpeedModifier
+    sprintModifier: 1.02
+  - type: ShowHealthBars
+    damageContainers:
+    - Biological
+  - type: ShowHealthIcons
+    damageContainers:
+    - Biological
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.95
+        Slash: 0.95
+        Piercing: 0.95
+        Heat: 0.95
 
 # СКАФЫ
 - type: entity
@@ -322,6 +426,11 @@
   id: ClothingShoesBootsMagURWFilled
   name: боевые магнитные сапоги национал-социалиста
   description: Боевые магнитные сапоги, часто используемые при работе в открытом космосе и в отсутствии гравитации на космических объектах.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/Feet/urw.rsi
+  - type: Clothing
+    sprite: _WD/Clothing/Feet/urw.rsi
 
 
 # ХРАНИЛИЩА

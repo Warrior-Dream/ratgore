@@ -157,6 +157,7 @@
 - type: entity
   parent: ClothingMaskNCWLGasmask
   id: ClothingMaskRSUGasmask
+  suffix: РУС
   name: противогаз революционеров
   description: Противогаз с кевларовой дюротканью. Был куплен у каких-то предпринимателей.
 
@@ -171,6 +172,101 @@
   id: ClothingBackpackDuffelRSU
   name: вещмешок РУС
   description: Вещмешок на спину.
+
+# ПЕХОТНАЯ БРОНЯ
+- type: entity
+  parent: ClothingOuterArmorNCWLLightBodyarmor
+  id: ClothingOuterArmorRSULightBodyarmor
+  suffix: РУС
+  name: революционерский бронежилет
+  description: Лёгкий бронежилет из дюроткани с кевларовыми подкладками.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/OuterClothing/rsuarmor.rsi
+  - type: Clothing
+    equipDelay: 1.5
+    unequipDelay: 1.5
+    sprite: _WD/Clothing/OuterClothing/rsuarmor.rsi
+
+- type: entity
+  parent: ClothingOuterArmorNCWLHeavyCarapace
+  id: ClothingOuterArmorRSUHeavyCarapace
+  suffix: РУС
+  name: тяжёлый бронежилет революционера
+  description: Тяжёлая стальная броня. Обеспечивает большую защиту.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/OuterClothing/rsuarmor_heavy.rsi
+  - type: Clothing
+    equipDelay: 2.5
+    unequipDelay: 2.5
+    sprite: _WD/Clothing/OuterClothing/rsuarmor_heavy.rsi
+  - type: ClothingSpeedModifier
+    walkModifier: 0.82
+    sprintModifier: 0.80
+  - type: DegradeableArmor
+    initialModifiers:
+      flatReductions:
+        Blunt: 25
+        Slash: 25
+        Piercing: 85
+        Heat: 20
+        Caustic: 10
+
+- type: entity
+  parent: ClothingHeadHelmetNCWLBasic
+  id: ClothingHeadHelmetRSUBasic
+  suffix: РУС
+  name: баллистический шлем революции
+  description: Пехотный шлем из нановолокна с кевларовой пластиной.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/Head/rsuhelmet.rsi
+  - type: Clothing
+    equipDelay: 0.5
+    unequipDelay: 0.5
+    sprite: _WD/Clothing/Head/rsuhelmet.rsi
+
+- type: entity
+  parent: ClothingHeadHelmetNCWLHeavy
+  id: ClothingHeadHelmetRSUHeavy
+  suffix: РУС
+  name: тяжёлый шлем революции
+  description: Тяжёлый шлем из нановолокна с кевларовой пластиной.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/Head/rsuhelmet_heavy.rsi
+  - type: Clothing
+    equipDelay: 1.0
+    unequipDelay: 1.0
+    sprite: _WD/Clothing/Head/rsuhelmet_heavy.rsi
+
+- type: entity
+  parent: ClothingHeadHelmetNAPRangerHelmetGCP
+  id: ClothingHeadHelmetRSUMedic
+  suffix: РУС
+  name: тактический шлем медика революции
+  description: Облегчённый пехотный шлем из нановолокна с кевларовой пластиной. В визор встроен медицинский HUD.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/Head/rsuhelmet_med.rsi
+  - type: Clothing
+    sprite: _WD/Clothing/Head/rsuhelmet_med.rsi
+  - type: ClothingSpeedModifier
+    sprintModifier: 1.02
+  - type: ShowHealthBars
+    damageContainers:
+    - Biological
+  - type: ShowHealthIcons
+    damageContainers:
+    - Biological
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.95
+        Slash: 0.95
+        Piercing: 0.95
+        Heat: 0.95
 
 # СКАФЫ
 - type: entity
@@ -299,8 +395,14 @@
 - type: entity
   parent: ClothingShoesBootsMagNCWLFilled
   id: ClothingShoesBootsMagRSUFilled
+  suffix: РУС
   name: социалистические боевые магнитные сапоги
   description: Боевые магнитные сапоги, часто используемые при работе в открытом космосе и в отсутствии гравитации на космических объектах.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/Feet/rsu.rsi
+  - type: Clothing
+    sprite: _WD/Clothing/Feet/rsu.rsi
 
 # ХРАНИЛИЩА
 - type: entity
