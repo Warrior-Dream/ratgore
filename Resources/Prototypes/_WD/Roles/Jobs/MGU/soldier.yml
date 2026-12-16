@@ -1,0 +1,361 @@
+- type: job
+  id: MGUTrooper
+  name: "Капер"
+  description: "Добро пожаловать в славные армейские ряды, товарищ! Неси наши общие идеи всему, что только повстречаешь на своём пути."
+  playTimeTracker: JobMGUTrooper
+  startingGear: MGUTrooperGear
+  chatNameColor: "#e39b20"
+  weight: 0
+  alwaysUseSpawner: true
+  requireAdminNotify: false
+  icon: "JobIconMGUTrooper"
+  supervisors: "Своему лидеру"
+  canBeAntag: false
+  requirements:
+    - !type:FactionRequirement
+      factionID: "MGU"
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+        - Voidborn
+    - !type:CharacterTraitRequirement
+      inverted: true
+      traits:
+        - Muted
+        - Blindness
+        - Pacifist
+        - WheelchairBound
+  special:
+  - !type:AddComponentSpecial
+    components:
+      - type: HullrotFaction
+        faction: MGU
+      - type: ChatRank
+        rank: crescent-rank-pfc
+      - type: LanguageAdder
+        addSpoken:
+          - Dockta
+        addUnderstood:
+          - Dockta
+  access:
+  - Maintenance
+  - NCWLGeneral
+  - External
+  - Mercenary # Frontier
+  - Captain # Frontier
+  - Medical
+
+- type: playTimeTracker
+  id: JobMGUTrooper
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconMGUTrooper
+  icon:
+    sprite: /Textures/_Crescent/Interface/Misc/job_icons.rsi
+    state: Commissar
+
+- type: startingGear
+  id: MGUTrooperGear
+  equipment:
+    shoes: ClothingShoesBootsCombatFilled
+    jumpsuit: ClothingUniformJumpsuitRSU
+    id: PDASoldierRSU
+#    outerClothing: ClothingOuterArmorNCWLHeavyCarapace
+    pocket1: WeaponPistolViperWood
+    pocket2: ClothingMaskRSUGasmask
+    back: ClothingBackpackMessengerRSU
+    gloves: ClothingHandsGlovesCombat
+    ears: RSUHeadset
+    belt: ClothingBeltTacticalRig
+    neck: ClothingNeckIFFRed
+  storage:
+    belt:
+      - Tourniquet
+      - MagazinePistol6mm
+
+- type: entity
+  parent: PDASoldierURW
+  id: PDAMGUTrooper
+  name: ПДА РУС
+  description: Пахнет потом и кровью.
+  components:
+  - type: Pda
+    id: RSUIDCard
+    state: pda-rsu
+  - type: PdaBorderColor
+    borderColor: "#19191c"
+    accentVColor: "#d7a009"
+    accentHColor: "#19191c"
+  - type: Icon
+    state: pda-rsu
+
+- type: entity
+  parent: IDCardStandard
+  id: MGUIDCard
+  name: ID карта РУС
+  description: Карта, используемая для получения доступа в различные отделы.
+  components:
+  - type: Sprite
+    layers:
+    - state: prisoner
+    - state: death
+      color: "#8f150f"
+  - type: PresetIdCard
+    job: SoldierRSU
+
+# КОММУНИКАЦИЯ
+- type: entity
+  parent: EncryptionKey
+  id: MGUEncryptionKey
+  name: ключ шифрования РУС
+  description: Ключ шифрования, дающий доступ к засекреченному каналу РУС.
+  components:
+  - type: EncryptionKey
+    channels:
+    - RSUChannel
+    defaultChannel: RSUChannel
+  - type: Item
+    sprite: _WD/Objects/Devices/rsu_encryption_key.rsi
+  - type: Sprite
+    sprite: _WD/Objects/Devices/rsu_encryption_key.rsi
+    layers:
+    - state: encryption_key
+    scale: 0.5, 0.5
+
+- type: entity
+  parent: ClothingHeadset
+  id: MGUHeadset
+  name: гарнитура РУС
+  description: Обычное устройство связи для коммуникации со своими товарищами.
+  components:
+  - type: Sprite
+    state: icon
+    sprite: _WD/Clothing/Ears/rsu_headset.rsi
+  - type: Clothing
+    sprite: _WD/Clothing/Ears/rsu_headset.rsi
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - RSUEncryptionKey
+      - EncryptionKeyTraffic
+
+# ПРИНАДЛЕЖНОСТИ
+- type: entity
+  parent: ClothingUniformJumpsuitOperative
+  id: ClothingUniformJumpsuitMGU
+  name: комбинезон РУС
+  description: Стандартный военный комбинезон. Прямо как у ваших братьев по оружию.
+
+- type: entity
+  parent: ClothingMaskNCWLGasmask
+  id: ClothingMaskMGUGasmask
+  suffix: РУС
+  name: противогаз революционеров
+  description: Противогаз с кевларовой дюротканью. Был куплен у каких-то предпринимателей.
+
+- type: entity
+  parent: ClothingBackpackMessengerSyndicate
+  id: ClothingBackpackMessengerMGU
+  name: сумка РУС
+  description: Маленькая сумка на спину.
+
+- type: entity
+  parent: ClothingBackpackDuffelNCWL
+  id: ClothingBackpackDuffelMGU
+  name: вещмешок РУС
+  description: Вещмешок на спину.
+
+# ПЕХОТНАЯ БРОНЯ
+- type: entity
+  parent: ClothingOuterArmorNCWLLightBodyarmor
+  id: ClothingOuterArmorMGULightBodyarmor
+  suffix: РУС
+  name: революционерский бронежилет
+  description: Лёгкий бронежилет из дюроткани с кевларовыми подкладками.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/OuterClothing/rsuarmor.rsi
+  - type: Clothing
+    equipDelay: 1.5
+    unequipDelay: 1.5
+    sprite: _WD/Clothing/OuterClothing/rsuarmor.rsi
+
+- type: entity
+  parent: ClothingOuterArmorNCWLHeavyCarapace
+  id: ClothingOuterArmorMGUHeavyCarapace
+  suffix: РУС
+  name: тяжёлый бронежилет революционера
+  description: Тяжёлая стальная броня. Обеспечивает большую защиту.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/OuterClothing/rsuarmor_heavy.rsi
+  - type: Clothing
+    equipDelay: 2.5
+    unequipDelay: 2.5
+    sprite: _WD/Clothing/OuterClothing/rsuarmor_heavy.rsi
+  - type: ClothingSpeedModifier
+    walkModifier: 0.82
+    sprintModifier: 0.80
+  - type: DegradeableArmor
+    initialModifiers:
+      flatReductions:
+        Blunt: 25
+        Slash: 25
+        Piercing: 85
+        Heat: 20
+        Caustic: 10
+
+- type: entity
+  parent: ClothingHeadHelmetNCWLBasic
+  id: ClothingHeadHelmetMGUBasic
+  suffix: РУС
+  name: баллистический шлем революции
+  description: Пехотный шлем из нановолокна с кевларовой пластиной.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/Head/rsuhelmet.rsi
+  - type: Clothing
+    equipDelay: 0.5
+    unequipDelay: 0.5
+    sprite: _WD/Clothing/Head/rsuhelmet.rsi
+
+- type: entity
+  parent: ClothingHeadHelmetNCWLHeavy
+  id: ClothingHeadHelmetMGUHeavy
+  suffix: РУС
+  name: тяжёлый шлем революции
+  description: Тяжёлый шлем из нановолокна с кевларовой пластиной.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/Head/rsuhelmet_heavy.rsi
+  - type: Clothing
+    equipDelay: 1.0
+    unequipDelay: 1.0
+    sprite: _WD/Clothing/Head/rsuhelmet_heavy.rsi
+
+# СКАФЫ
+- type: entity
+  parent: ClothingOuterHardsuitHighsec
+  id: ClothingOuterHardsuitHighsecMGU
+  name: РУС боевой скафандр SVBT-2
+  description: Модульный боевой скафандр, разработанный "Шиногарой". Конкретно этот скафандр был куплен РУС и перекрашен в соответствующие цвета.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/OuterClothing/rsusvbt.rsi
+  - type: Clothing
+    sprite: _WD/Clothing/OuterClothing/rsusvbt.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ClothingHeadHelmetHardsuitCorpsecRSU
+  - type: ClothingAddFaction
+    faction: RSU
+  - type: ClothingSpeedModifier
+    walkModifier: 0.70
+    sprintModifier: 0.60
+  - type: DegradeableArmor
+    initialModifiers:
+      flatReductions:
+        Blunt: 25
+        Slash: 35
+        Piercing: 75
+        Heat: 20
+        Caustic: 15
+
+- type: entity
+  parent: ClothingHeadHelmetHardsuitCorpsec
+  id: ClothingHeadHelmetHardsuitCorpsecMGU
+  categories: [ HideSpawnMenu ]
+  name: шлем боевого скафандра SVBT-2
+  description: Пригодная защита для вашего хрупкого черепа.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/Head/rsusvbt.rsi
+  - type: Clothing
+    sprite: _WD/Clothing/Head/rsusvbt.rsi
+  - type: PointLight
+    radius: 6
+    color: "#ffffff"
+
+- type: entity
+  parent: ClothingOuterHardsuitNCWLInfantry
+  id: ClothingOuterHardsuitInfantryMGU
+  name: РУС боевой скафандр SVBT-L
+  description: Облегчённый модульный боевой скафандр линейки SVBT, разработанный корпорацией "Шиногара". Конкретно этот скафандр был куплен РУС для использования обычными пехотинцами.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/OuterClothing/rsusvbtl.rsi
+  - type: Clothing
+    sprite: _WD/Clothing/OuterClothing/rsusvbtl.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ClothingHeadHelmetHardsuitInfantryRSU
+  - type: ClothingAddFaction
+    faction: RSU
+  - type: ClothingSpeedModifier
+    walkModifier: 0.80
+    sprintModifier: 0.70
+  - type: DegradeableArmor
+    initialModifiers:
+      flatReductions:
+        Blunt: 20
+        Slash: 15
+        Piercing: 50
+        Heat: 5
+        Caustic: 5
+
+- type: entity
+  parent: ClothingHeadHelmetHardsuitNCWLInfantry
+  id: ClothingHeadHelmetHardsuitInfantryMGU
+  categories: [ HideSpawnMenu ]
+  name: шлем боевого скафандра SVBT-L
+  description: Пригодная защита для вашего хрупкого черепа.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/Head/rsusvbtl.rsi
+  - type: Clothing
+    sprite: _WD/Clothing/Head/rsusvbtl.rsi
+  - type: PointLight
+    radius: 6
+    color: "#e86d3c"
+
+- type: entity
+  parent: ClothingShoesBootsMagNCWLFilled
+  id: ClothingShoesBootsMagMGUFilled
+  suffix: РУС
+  name: социалистические боевые магнитные сапоги
+  description: Боевые магнитные сапоги, часто используемые при работе в открытом космосе и в отсутствии гравитации на космических объектах.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/Feet/rsu.rsi
+  - type: Clothing
+    sprite: _WD/Clothing/Feet/rsu.rsi
+
+# ХРАНИЛИЩА
+- type: entity
+  id: SuitStorageMGUInfantry
+  parent: SuitStorageBase
+  name: хранилище скафандра
+  description: Необычное высокотехнологичное хранилище, предназначенное для хранения космических скафандров.
+  suffix: РУС, SVBT-L
+  components:
+  - type: StorageFill
+    contents:
+        - id: ClothingOuterHardsuitInfantryRSU
+        - id: ClothingShoesBootsMagRSUFilled
+        - id: OxygenTankFilled
+  - type: AccessReader
+    access: [["NCWLGeneral"]]
+
+- type: entity
+  id: SuitStorageMGUHigh
+  parent: SuitStorageBase
+  name: хранилище скафандра
+  description: Необычное высокотехнологичное хранилище, предназначенное для хранения космических скафандров.
+  suffix: РУС, SVBT-2
+  components:
+  - type: StorageFill
+    contents:
+        - id: ClothingOuterHardsuitHighsecRSU
+        - id: ClothingShoesBootsMagRSUFilled
+        - id: OxygenTankFilled
+  - type: AccessReader
+    access: [["NCWLGeneral"]]

@@ -251,7 +251,7 @@
   description: |
     Пираты
   color: "#9FED58"
-  weight: 11
+  weight: 8
   enabled: true
   icon:
     sprite: /Textures/_WD/faction_icons.rsi

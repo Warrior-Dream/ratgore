@@ -1,0 +1,207 @@
+- type: job
+  id: MGUMed
+  name: "Костоправ"
+  description: "Вас ждёт нелёгкий труд, товарищ. Вам предстоит стать ангелом-хранителем для бравых военнослужащих РУС и полностью отдаваться этой должности, чтобы вытаскивать сослуживцев из самых худших состояний."
+  playTimeTracker: JobMGUMed
+  startingGear: MGUMedGear
+  chatNameColor: "#00e6d6"
+  weight: 1
+  alwaysUseSpawner: true
+  requireAdminNotify: false
+  icon: "JobIconMGUMed"
+  supervisors: "Своему лидеру"
+  canBeAntag: false
+  requirements:
+    - !type:FactionRequirement
+      factionID: "MGU"
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+        - Voidborn
+    - !type:CharacterTraitRequirement
+      inverted: true
+      traits:
+        - Muted
+        - Blindness
+        - Pacifist
+        - WheelchairBound
+  special:
+  - !type:AddComponentSpecial
+    components:
+      - type: HullrotFaction
+        faction: MGU
+      - type: CPRTraining
+      - type: SurgerySpeedModifier
+        speedModifier: 1.75
+      - type: HealingSpeedModifier
+        speedModifier: 2.0
+      - type: ChatRank
+        rank: crescent-rank-ncwl-medi-worker
+      - type: LanguageAdder
+        addSpoken:
+          - Dockta
+        addUnderstood:
+          - Dockta
+  access:
+  - Maintenance
+  - NCWLGeneral
+  - External
+  - Mercenary # Frontier
+  - Captain # Frontier
+  - Medical
+  - NCWLArmory
+
+- type: playTimeTracker
+  id: JobMGUMed
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconMGUMed
+  icon:
+    sprite: /Textures/_Crescent/Interface/Misc/job_icons.rsi
+    state: Doktor
+
+- type: startingGear
+  id: MGUMedGear
+  equipment:
+    shoes: ClothingShoesBootsCombatFilled
+    jumpsuit: ClothingUniformJumpsuitRSU
+    id: PDACorpsmanRSU
+#    outerClothing: ClothingOuterArmorNCWLHeavyCarapace
+    pocket1: WeaponPistolViperWood
+    pocket2: ClothingMaskRSUGasmask
+    back: ClothingBackpackMessengerRSU
+    gloves: ClothingHandsGlovesCombat
+    ears: RSUHeadset
+    belt: ClothingBeltTacticalRig
+    neck: ClothingNeckIFFRed
+  storage:
+    belt:
+      - Tourniquet
+      - MagazinePistol6mm
+
+- type: entity
+  parent: PDASoldierURW
+  id: PDAMGUMed
+  name: медицинский ПДА РУС
+  description: Пахнет стерильностью и надеждой.
+  components:
+  - type: Pda
+    id: RSUIDCardCorpsman
+    state: pda-rsu
+  - type: PdaBorderColor
+    borderColor: "#19191c"
+    accentVColor: "#d7a009"
+    accentHColor: "#00e6d6"
+  - type: Icon
+    state: pda-rsu
+  - type: CartridgeLoader
+    preinstalled:
+      - CrewManifestCartridge
+      - NotekeeperCartridge
+      - NanoChatCartridge # DeltaV
+      - MedTekCartridge
+
+- type: entity
+  parent: IDCardStandard
+  id: MGUIDCardMed
+  name: ID карта санитара РУС
+  description: Карта, используемая для получения доступа в различные отделы.
+  components:
+  - type: Sprite
+    layers:
+    - state: prisoner
+    - state: department
+      color: "#00e6d6"
+    - state: paramedic
+      color: "#8f150f"
+    - state: subdepartment
+      color: "#00e6d6"
+  - type: PresetIdCard
+    job: CorpsmanRSU
+
+# ПЕХОТНАЯ БРОНЯ
+- type: entity
+  parent: ClothingHeadHelmetNAPRangerHelmetGCP
+  id: ClothingHeadHelmetMGUMed
+  suffix: РУС
+  name: тактический шлем медика революции
+  description: Облегчённый пехотный шлем из нановолокна с кевларовой пластиной. В визор встроен медицинский HUD.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/Head/rsuhelmet_med.rsi
+  - type: Clothing
+    sprite: _WD/Clothing/Head/rsuhelmet_med.rsi
+  - type: ClothingSpeedModifier
+    sprintModifier: 1.02
+  - type: ShowHealthBars
+    damageContainers:
+    - Biological
+  - type: ShowHealthIcons
+    damageContainers:
+    - Biological
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.95
+        Slash: 0.95
+        Piercing: 0.95
+        Heat: 0.95
+
+# СКАФЫ
+- type: entity
+  parent: ClothingOuterHardsuitInfantryRSU
+  id: ClothingOuterHardsuitMedicalMGU
+  name: РУС медико-боевой скафандр SVBT-LM
+  description: Облегчённый модульный боевой скафандр линейки SVBT, а если быть точнее, то его кустарная модификация. Умельцы из РУС облегчили этот скафандр, немного повысив скорость передвижения для своих бравых ангелов-хранителей. И более мощные прожекторы вмонтировать не забыли! Имеет медицинские знаки отличия.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/OuterClothing/rsusvbtlm.rsi
+  - type: Clothing
+    sprite: _WD/Clothing/OuterClothing/rsusvbtlm.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ClothingHeadHelmetHardsuitMedicalRSU
+  - type: ClothingAddFaction
+    faction: RSU
+  - type: ClothingSpeedModifier
+    walkModifier: 0.85
+    sprintModifier: 0.80
+  - type: DegradeableArmor
+    initialModifiers:
+      flatReductions:
+        Blunt: 5
+        Slash: 10
+        Piercing: 45
+        Heat: 5
+        Caustic: 10
+
+- type: entity
+  parent: ClothingHeadHelmetHardsuitNCWLInfantry
+  id: ClothingHeadHelmetHardsuitMedicalMGU
+  categories: [ HideSpawnMenu ]
+  name: шлем медико-боевого скафандра SVBT-LM
+  description: Пригодная защита для вашего хрупкого черепа. Ярко светит.
+  components:
+  - type: Sprite
+    sprite: _WD/Clothing/Head/rsusvbtlm.rsi
+  - type: Clothing
+    sprite: _WD/Clothing/Head/rsusvbtlm.rsi
+  - type: PointLight
+    radius: 6
+    color: "#e86d3c"
+
+# ХРАНИЛИЩА
+- type: entity
+  id: SuitStorageMGUMedic
+  parent: SuitStorageBase
+  name: хранилище скафандра
+  description: Необычное высокотехнологичное хранилище, предназначенное для хранения космических скафандров.
+  suffix: РУС, SVBT-LM
+  components:
+  - type: StorageFill
+    contents:
+        - id: ClothingOuterHardsuitMedicalRSU
+        - id: ClothingShoesBootsMagRSUFilled
+        - id: OxygenTankFilled
+  - type: AccessReader
+    access: [["NCWLArmory"]]

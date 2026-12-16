@@ -1,6 +1,6 @@
 - type: job
   id: CorpsmanRSU
-  name: "Санитар РУС"
+  name: "Санитар"
   description: "Вас ждёт нелёгкий труд, товарищ. Вам предстоит стать ангелом-хранителем для бравых военнослужащих РУС и полностью отдаваться этой должности, чтобы вытаскивать сослуживцев из самых худших состояний."
   playTimeTracker: JobCorpsmanRSU
   startingGear: CorpsmanRSUGear
@@ -9,7 +9,7 @@
   alwaysUseSpawner: true
   requireAdminNotify: false
   icon: "JobIconCorpsmanRSU"
-  supervisors: "Своему командиру"
+  supervisors: "Гвардейскому офицеру"
   canBeAntag: false
   requirements:
     - !type:FactionRequirement
@@ -65,7 +65,7 @@
   id: CorpsmanRSUGear
   equipment:
     shoes: ClothingShoesBootsCombatFilled
-    jumpsuit: ClothingUniformJumpsuitRSU
+    jumpsuit: ClothingUniformJumpsuitRSUCorpsman
     id: PDACorpsmanRSU
 #    outerClothing: ClothingOuterArmorNCWLHeavyCarapace
     pocket1: WeaponPistolRongyu
@@ -120,10 +120,16 @@
   - type: PresetIdCard
     job: CorpsmanRSU
 
+- type: entity
+  parent: ClothingUniformJumpsuitNCWLArtificer
+  id: ClothingUniformJumpsuitRSUCorpsman
+  name: комбинезон санитара РУС
+  description: Самый обыкновенный комбинезон и не менее обыкновенная водолазка с медицинскими знаками различия. Прямо как у вашего ангела-хранителя.
+
 # ПЕХОТНАЯ БРОНЯ
 - type: entity
   parent: ClothingHeadHelmetNAPRangerHelmetGCP
-  id: ClothingHeadHelmetRSUMedic
+  id: ClothingHeadHelmetRSUCorpsman
   suffix: РУС
   name: тактический шлем медика революции
   description: Облегчённый пехотный шлем из нановолокна с кевларовой пластиной. В визор встроен медицинский HUD.
@@ -153,7 +159,7 @@
   parent: ClothingOuterHardsuitInfantryRSU
   id: ClothingOuterHardsuitMedicalRSU
   name: РУС медико-боевой скафандр SVBT-LM
-  description: Облегчённый модульный боевой скафандр линейки SVBT, а если быть точнее, то его кустарная модификация. Умельцы из РУС облегчили этот скафандр, немного повысив скорость передвижения для своих бравых ангелов-хранителей. И более мощные прожекторы вмонтировать не забыли! Имеет медицинские знаки отличия.
+  description: Облегчённый модульный боевой скафандр линейки SVBT, а если быть точнее, то его кустарная модификация. Умельцы из РУС облегчили этот скафандр, немного повысив скорость передвижения для своих бравых ангелов-хранителей. И более мощные прожекторы вмонтировать не забыли! Имеет медицинские знаки различия.
   components:
   - type: Sprite
     sprite: _WD/Clothing/OuterClothing/rsusvbtlm.rsi

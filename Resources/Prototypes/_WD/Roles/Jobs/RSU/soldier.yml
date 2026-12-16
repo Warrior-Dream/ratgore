@@ -1,7 +1,7 @@
 - type: job
   id: SoldierRSU
-  name: "Солдат РУС"
-  description: "Добро пожаловать в славные армейские ряды, товарищ! Неси наши общие идеи всему, что только повстречаешь на своём пути."
+  name: "Гвардеец"
+  description: "Добро пожаловать в славные армейские ряды, товарищ! Неси на штыках наши общие идеи всему, что может встать на твоём пути."
   playTimeTracker: JobSoldierRSU
   startingGear: SoldierRSUGear
   chatNameColor: "#e39b20"
@@ -9,7 +9,7 @@
   alwaysUseSpawner: true
   requireAdminNotify: false
   icon: "JobIconSoldierRSU"
-  supervisors: "Своему командиру"
+  supervisors: "Гвардейскому офицеру"
   canBeAntag: false
   requirements:
     - !type:FactionRequirement
@@ -150,10 +150,10 @@
 
 # ПРИНАДЛЕЖНОСТИ
 - type: entity
-  parent: ClothingUniformJumpsuitOperative
+  parent: ClothingUniformJumpsuitNCWLKommissar
   id: ClothingUniformJumpsuitRSU
-  name: комбинезон РУС
-  description: Стандартный военный комбинезон. Прямо как у ваших братьев по оружию.
+  name: водолазка РУС
+  description: Самая обычная водолазка, часто используемая бойцами РУС из-за удобности ношения в боевых условиях. Прямо как у ваших братьев по оружию.
 
 - type: entity
   parent: ClothingMaskNCWLGasmask

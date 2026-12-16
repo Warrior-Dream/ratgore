@@ -307,4 +307,15 @@
   - CorpsmanRSU
   - SoldierRSU
   editorHidden: false
+
+- type: department
+  id: MGU
+  description: "Завладейте господством в секторе и утащите свой кусок пирога в грядущей заварушке. Покажите всем мощь вашего космического флота."
+  color: "#ffa53f"
+  weight: 15
+  roles:
+  - MGULeader
+  - MGUMed
+  - MGUTrooper
+  editorHidden: false
 # WD-Event end
