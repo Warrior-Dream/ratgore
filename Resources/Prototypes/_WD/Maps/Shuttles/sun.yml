@@ -1,0 +1,31 @@
+- type: gameMap
+  id: Sun
+  mapName: 'УПМ Солнышко'
+  mapPath: /Maps/_WD/sun.yml
+  minPlayers: 0
+  stations:
+    Sun:
+      stationProto: FlagshipCrescentVessel
+      gridComponents:
+#        - type: BlockShipWeaponProjectileGrid
+        - type: VesselIcon
+          iffIcon:
+            sprite: _Crescent/ShipIcons/ifficons.rsi
+            state: battleship
+        - type: MapIcon
+          iconType: Shuttle
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'УПМ Солнце'
+        - type: VesselDesignation
+          designation: мобильный оперативный штаб
+        - type: VesselDescription
+          description: Греющее душу летающее чудо
+#        - type: VesselMusic
+#          ambientMusicPrototype: TatsumotoMusic
+        - type: StationJobs
+          overflowJobs: []
+          availableJobs:
+            CommanderURW: [ 1, 1 ]
+            MedicURW: [ 1, 1 ]
+            SoldierURW: [ 7, 7 ]

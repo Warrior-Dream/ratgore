@@ -1,0 +1,42 @@
+- type: gameMap
+  id: Forpost
+  mapName: 'НТ Большая Токмачка'
+  mapPath: /Maps/_WD/forpost.yml
+  minPlayers: 0
+  stations:
+    Forpost:
+      stationProto: StandardCrescentStation
+      gridComponents:
+        - type: BlockShipWeaponProjectileGrid
+        - type: PreventPilot
+        - type: VesselIcon
+          iffIcon:
+            sprite: _Crescent/ShipIcons/ifficons.rsi
+            state: outpost
+        - type: MapIcon
+          iconType: Station
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'НТ Большая Токмачка'
+        - type: VesselDesignation
+          designation: "научно-исследовательская станция"
+        - type: VesselDescription
+          description: "Заброшка для подростков космического масштаба" # Творение гениального советника Мирона Третьякова
+        - type: VesselMusic
+          ambientMusicPrototype: NTForpostMusic
+        - type: Grammar
+          attributes:
+            proper: true
+
+- type: ambientMusic
+  id: NTForpostMusic
+  priority: 1
+  sound:
+    collection: NTForpostMusic
+
+- type: soundCollection
+  id: NTForpostMusic
+  files:
+   - /Audio/_Crescent/Stations/TFSC/Dochenskaya/dochenskaya_2.ogg
+   - /Audio/_Crescent/Lobby/green-people.ogg
+   - /Audio/_Crescent/Stations/NCWL/PortBalreska/balreska_1.ogg

@@ -1,0 +1,41 @@
+- type: gamePreset
+  id: WDAssualt
+  alias:
+  - assualt
+  name: Штурм
+  showInVote: true
+  description: Штурмовая операция. Трём сторонам предстоит сразиться за один из ещё не тронутых активов ранее развалившейся корпорации.
+  rules:
+  - WDAssualt
+  - HullrotEventScheduler
+
+- type: entity
+  id: WDAssualt
+  parent: BaseGameRule
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: AdventureRule
+    gameMapsByID:
+      Star:
+        gameMapID: Star
+        posX: -4000
+        posY: -4000
+        IFFColor: "#ffa53f"
+        IFFFaction: RSU
+      Sun:
+        gameMapID: Sun
+        posX: 4000
+        posY: 4000
+        IFFColor: "#dbdbdb"
+        IFFFaction: URW
+      Forpost:
+        gameMapID: Forpost
+        posX: 0
+        posY: 0
+        IFFColor: "#375ce3"
+      Glowy:
+        gameMapID: Glowy
+        posX: -4000
+        posY: 4000
+        IFFColor: IndianRed
+        IFFFaction: MGU

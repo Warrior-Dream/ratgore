@@ -1,0 +1,31 @@
+- type: gameMap
+  id: Star
+  mapName: 'РУС Звёздочка'
+  mapPath: /Maps/_WD/star.yml
+  minPlayers: 0
+  stations:
+    Star:
+      stationProto: FlagshipCrescentVessel
+      gridComponents:
+#        - type: BlockShipWeaponProjectileGrid
+        - type: VesselIcon
+          iffIcon:
+            sprite: _Crescent/ShipIcons/ifficons.rsi
+            state: battleship
+        - type: MapIcon
+          iconType: Shuttle
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'РУС Звезда'
+        - type: VesselDesignation
+          designation: мобильный оперативный штаб
+        - type: VesselDescription
+          description: Переносное сердце социализма
+#        - type: VesselMusic
+#          ambientMusicPrototype: TatsumotoMusic
+        - type: StationJobs
+          overflowJobs: []
+          availableJobs:
+            CommanderRSU: [ 1, 1 ]
+            CorpsmanRSU: [ 1, 1 ]
+            SoldierRSU: [ 7, 7 ]

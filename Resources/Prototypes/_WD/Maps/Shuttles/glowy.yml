@@ -1,0 +1,31 @@
+- type: gameMap
+  id: Glowy
+  mapName: 'МГЕ Светяшка'
+  mapPath: /Maps/_WD/glowy.yml
+  minPlayers: 0
+  stations:
+    Glowy:
+      stationProto: FlagshipCrescentVessel
+      gridComponents:
+#        - type: BlockShipWeaponProjectileGrid
+        - type: VesselIcon
+          iffIcon:
+            sprite: _Crescent/ShipIcons/ifficons.rsi
+            state: battleship
+        - type: MapIcon
+          iconType: Shuttle
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'МГЕ Светяшка'
+        - type: VesselDesignation
+          designation: мобильный оперативный штаб
+        - type: VesselDescription
+          description: Глазовыжигающая летучая хуйня
+#        - type: VesselMusic
+#          ambientMusicPrototype: TatsumotoMusic
+        - type: StationJobs
+          overflowJobs: []
+          availableJobs:
+            MGULeader: [ 1, 1 ]
+            MGUMed: [ 1, 1 ]
+            MGUTrooper: [ 7, 7 ]
